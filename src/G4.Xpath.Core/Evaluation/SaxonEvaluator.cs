@@ -2,10 +2,10 @@ using Saxon.Api;
 
 using System.Xml;
 
-namespace G4.Uia.Xpath.Evaluation;
+namespace G4.Xpath.Core.Evaluation;
 
 /// <summary>
-/// Separates XPath compilation from UI Automation traversal and live element ownership.
+/// Separates XPath compilation from tree traversal and live element ownership.
 /// </summary>
 internal interface IXPathEvaluator
 {
@@ -15,11 +15,16 @@ internal interface IXPathEvaluator
     /// Binds static names once and accepts a different document and variable values on every call.
     /// </summary>
     /// <param name="expression">The normalized XPath 3.1 expression.</param>
-    /// <param name="query">The source of namespace bindings and variable names. Values are read later.</param>
+    /// <param name="namespaces">The namespace URI of each prefix the expression can use.</param>
+    /// <param name="variables">The unprefixed names of the variables the expression can use.</param>
     /// <returns>A function that evaluates a context node with the variable values of one call.</returns>
+    /// <exception cref="InvalidSelectorException">
+    /// The expression does not compile. The returned function reports evaluation errors with the same type.
+    /// </exception>
     Func<XmlNode, IReadOnlyDictionary<string, object>, object[]> NewExpression(
         string expression,
-        XPathQuery query
+        IReadOnlyDictionary<string, string> namespaces,
+        IEnumerable<string> variables
     );
 
     #endregion
@@ -32,6 +37,9 @@ internal sealed class SaxonEvaluator : IXPathEvaluator
 {
     #region *** Fields       ***
 
+    // Selects the XPath 1.0 conversion rules, which some drivers need for their existing locators.
+    private readonly bool _isBackwardsCompatible;
+
     // Compilers and selectors remain local to each operation on this processor.
     private readonly Processor _processor = new();
 
@@ -39,8 +47,24 @@ internal sealed class SaxonEvaluator : IXPathEvaluator
 
     #region *** Constructors ***
 
-    internal SaxonEvaluator()
+    /// <summary>
+    /// Evaluates with the standard XPath 3.1 type rules.
+    /// </summary>
+    internal SaxonEvaluator() : this(isBackwardsCompatible: false)
     {
+    }
+
+    /// <summary>
+    /// Evaluates XPath 3.1 with a choice of type rules.
+    /// </summary>
+    /// <param name="isBackwardsCompatible">
+    /// True to convert values as XPath 1.0 does, so a comparison such as <c>@text &gt; 5</c> skips text that is not
+    /// a number. False to report such text as an error.
+    /// </param>
+    internal SaxonEvaluator(bool isBackwardsCompatible)
+    {
+        _isBackwardsCompatible = isBackwardsCompatible;
+
         // Throw instead of returning null because Saxon otherwise attempts direct resolution.
         _processor.SetResourceResolver(
             _ => throw new UnauthorizedAccessException("External XPath resources are disabled."),
@@ -55,31 +79,34 @@ internal sealed class SaxonEvaluator : IXPathEvaluator
     /// <inheritdoc />
     public Func<XmlNode, IReadOnlyDictionary<string, object>, object[]> NewExpression(
         string expression,
-        XPathQuery query
+        IReadOnlyDictionary<string, string> namespaces,
+        IEnumerable<string> variables
     )
     {
         // Fix the grammar even when the underlying processor supports later extensions.
         var compiler = _processor.NewXPathCompiler();
         compiler.XPathLanguageVersion = "3.1";
+        compiler.BackwardsCompatible = _isBackwardsCompatible;
 
         // Resolve namespace prefixes while compiling the static context.
-        foreach (var binding in query.Namespaces)
+        foreach (var binding in namespaces)
         {
             compiler.DeclareNamespace(binding.Key, binding.Value);
         }
 
         // Variable values live only for the duration of the invocation.
-        foreach (var name in query.Variables.Keys)
+        foreach (var name in variables)
         {
             compiler.DeclareVariable(new QName(name));
         }
 
-        // Wrapping preserves XmlElement identity without synthetic attributes in the XPath data.
-        var executable = compiler.Compile(expression);
+        // Compile now, so an invalid expression fails before the caller reads any live element.
+        var executable = InvokeSaxon(() => compiler.Compile(expression));
 
         // Return a factory so one compiled expression can serve simultaneous queries.
-        return (context, variables) =>
+        return (context, values) =>
         {
+            // Wrapping preserves XmlElement identity without synthetic attributes in the XPath data.
             // Each selector owns its context item, so simultaneous queries cannot overwrite it.
             var builder = _processor.NewDocumentBuilder();
             var document = builder.Wrap(context.OwnerDocument!);
@@ -87,13 +114,13 @@ internal sealed class SaxonEvaluator : IXPathEvaluator
             selector.ContextItem = builder.Wrap(document, context);
 
             // Bind the current values only after loading a fresh selector for this invocation.
-            foreach (var binding in variables)
+            foreach (var binding in values)
             {
                 selector.SetVariable(new QName(binding.Key), XdmValue.MakeValue(binding.Value));
             }
 
             // Convert eagerly so no Saxon type leaves this class.
-            return ConvertSequence(selector.Evaluate());
+            return InvokeSaxon(() => ConvertSequence(selector.Evaluate()));
         };
     }
 
@@ -124,6 +151,21 @@ internal sealed class SaxonEvaluator : IXPathEvaluator
     {
         // Preserve sequence boundaries inside maps and arrays, including empty members.
         return [.. value.GetList().Select(ConvertItem)];
+    }
+
+    // Runs one Saxon call and reports its errors with the library's own exception type.
+    // The message of the engine is kept, because it names the position and the cause.
+    private static T InvokeSaxon<T>(Func<T> operation)
+    {
+        // Keep the engine out of the public contract, so callers never need a Saxon reference.
+        try
+        {
+            return operation();
+        }
+        catch (SaxonApiException e)
+        {
+            throw new InvalidSelectorException(e.Message, e);
+        }
     }
 
     #endregion

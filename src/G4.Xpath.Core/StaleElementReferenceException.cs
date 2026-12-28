@@ -1,7 +1,7 @@
-namespace G4.Uia.Xpath;
+namespace G4.Xpath.Core;
 
 /// <summary>
-/// Indicates that a previously located UI Automation control is no longer available.
+/// Indicates that a previously located element is no longer available.
 /// </summary>
 public sealed class StaleElementReferenceException : InvalidOperationException
 {
@@ -10,7 +10,7 @@ public sealed class StaleElementReferenceException : InvalidOperationException
     /// <summary>
     /// Reports the failure with a general message when no further detail is known.
     /// </summary>
-    public StaleElementReferenceException() : this("The UI Automation element is no longer available.")
+    public StaleElementReferenceException() : this("The element is no longer available.")
     {
     }
 

@@ -1,5 +1,7 @@
 using System.Text.RegularExpressions;
 
+using G4.Xpath.Core.Planning;
+
 namespace G4.Uia.Xpath.Planning;
 
 /// <summary>
@@ -62,7 +64,7 @@ internal sealed partial record BranchPath(bool IsRising, bool IsValue)
         var separator = "";
 
         // Offsets keep the original text of every step, including its spacing.
-        foreach (var token in QueryPlanner.GetRawTokens(path))
+        foreach (var token in XPathTokenizer.GetRawTokens(path))
         {
             // A comment can hide any delimiter, so leave such a path to the full evaluator.
             if (token.Value == "(:")
@@ -203,7 +205,7 @@ internal sealed partial record BranchPath(bool IsRising, bool IsValue)
     private static bool TestPredicates(string predicates, bool hasSiblings)
     {
         // Keep the previous tokens because their meaning depends on the text around them.
-        var tokens = QueryPlanner.GetRawTokens(predicates);
+        var tokens = XPathTokenizer.GetRawTokens(predicates);
         var depth = 0;
         var previous = "";
         var isSeparated = false;

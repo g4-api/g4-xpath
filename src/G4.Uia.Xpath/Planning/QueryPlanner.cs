@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 using G4.Uia.Xpath.Properties;
+using G4.Xpath.Core.Planning;
 
 namespace G4.Uia.Xpath.Planning;
 
@@ -54,34 +55,6 @@ internal static partial class QueryPlanner
         TimeSpan.FromSeconds(1)
     );
 
-    // Mask strings and EQName URIs before interpreting names, delimiters or resource calls.
-    private static readonly Regex TokenPattern = new(
-        """'(?:''|[^'])*'|"(?:""|[^"])*"|Q\{[^{}]*\}|[\p{L}_][\p{L}\p{M}\p{Nd}_.-]*|\(:|:\)|::|//|\s+|.""",
-        RegexOptions.Singleline,
-        TimeSpan.FromSeconds(2)
-    );
-
-    // Deny both direct calls and named references to resource or dynamic lookup functions.
-    private static readonly HashSet<string> ExternalFunctions = new(StringComparer.Ordinal)
-    {
-        "doc",
-        "doc-available",
-        "collection",
-        "uri-collection",
-        "unparsed-text",
-        "unparsed-text-lines",
-        "unparsed-text-available",
-        "json-doc",
-        "environment-variable",
-        "available-environment-variables",
-        "function-lookup",
-        "transform",
-        "load-xquery-module",
-        "parse-xml",
-        "parse-xml-fragment",
-        "put"
-    };
-
     #endregion
 
     #region *** Methods      ***
@@ -116,12 +89,6 @@ internal static partial class QueryPlanner
         return marker.Groups["open"].Value + "." + path[marker.Length..];
     }
 
-    // Expose the lexical rules so every planning step reads literals and names in the same way.
-    internal static Match[] GetRawTokens(string text)
-    {
-        return [.. TokenPattern.Matches(text).Cast<Match>()];
-    }
-
     // Without other knowledge, only a leading directive proves that the search starts at the desktop.
     internal static QueryPlan NewPlan(string source, bool compatibility, bool optimize)
     {
@@ -152,7 +119,7 @@ internal static partial class QueryPlanner
         }
 
         // Record original whitespace between tokens so operators and names cannot fuse.
-        var tokens = GetTokens(path, out var spaces);
+        var tokens = XPathTokenizer.GetTokens(path, out var spaces);
         var expression = new StringBuilder();
         var attributes = new HashSet<string>(StringComparer.Ordinal);
         var isEveryPropertyRequested = false;
@@ -171,10 +138,7 @@ internal static partial class QueryPlanner
             var next = tokens.ElementAtOrDefault(index + 1);
 
             // Reject indirect references as well as calls before the evaluator can load resources.
-            if (ExternalFunctions.Contains(token) && next is "(" or "#")
-            {
-                throw new UnauthorizedAccessException($"Blocked XPath function '{token}'.");
-            }
+            XPathTokenizer.AssertFunction(token, next);
 
             // Wildcard and reflective operations need attributes absent from explicit name tests.
             var isQualified = next?.StartsWith("Q{", StringComparison.Ordinal) == true;
@@ -435,7 +399,7 @@ internal static partial class QueryPlanner
         var previous = "|";
 
         // Scan complete tokens so an operator inside a literal is never seen.
-        foreach (var token in GetRawTokens(text))
+        foreach (var token in XPathTokenizer.GetRawTokens(text))
         {
             // A comment can contain any token, so leave the expression as it is.
             if (token.Value == "(:")
@@ -496,69 +460,6 @@ internal static partial class QueryPlanner
     // Skip expensive text patterns only for paths that select named elements without atomization.
     [GeneratedRegex(@"\A[.\w/]+(?:\[(?:\d+|last\(\))\])?\z", RegexOptions.CultureInvariant)]
     private static partial Regex GetStructuralPattern();
-
-    private static List<string> GetTokens(string expression, out HashSet<int> spaces)
-    {
-        // XPath comments nest and can contain unmatched quotes. Skip them before lexical analysis.
-        var tokens = new List<string>();
-        spaces = [];
-
-        // Scan left to right so quotes and comments are recognized in source order.
-        for (var offset = 0; offset < expression.Length;)
-        {
-            // Each match consumes a complete literal, name or delimiter before comment processing.
-            var match = TokenPattern.Match(expression, offset);
-            offset += match.Length;
-
-            // A comment can contain anything, including quotes and brackets.
-            if (match.Value == "(:")
-            {
-                // Treat a comment as whitespace so adjacent XPath keywords remain separate.
-                spaces.Add(tokens.Count);
-                var depth = 1;
-
-                // Follow the nesting depth to the matching close delimiter.
-                while (depth > 0 && offset < expression.Length)
-                {
-                    // Nested comments consume two delimiter characters or one ordinary character.
-                    var pair = expression.AsSpan(offset);
-                    var isOpening = pair.StartsWith("(:");
-                    var isClosing = pair.StartsWith(":)");
-
-                    // Move past the characters just read so a delimiter is never counted twice.
-                    if (isOpening)
-                    {
-                        depth++;
-                    }
-                    else if (isClosing)
-                    {
-                        depth--;
-                    }
-
-                    offset += isOpening || isClosing
-                        ? 2
-                        : 1;
-                }
-
-                // Reject an open comment instead of silently dropping the rest of the locator.
-                if (depth != 0)
-                {
-                    throw new FormatException("Unterminated XPath comment.");
-                }
-            }
-            else if (string.IsNullOrWhiteSpace(match.Value))
-            {
-                spaces.Add(tokens.Count);
-            }
-            else
-            {
-                tokens.Add(match.Value);
-            }
-        }
-
-        // List positions match the indexes recorded in spaces.
-        return tokens;
-    }
 
     private static bool TestCandidate(Match candidate)
     {

@@ -1,7 +1,7 @@
-namespace G4.Uia.Xpath;
+namespace G4.Xpath.Core;
 
 /// <summary>
-/// Indicates that a single-element lookup completed with no matching control.
+/// Indicates that a single-element lookup completed with no matching element.
 /// </summary>
 public sealed class NoSuchElementException : InvalidOperationException
 {
@@ -10,7 +10,7 @@ public sealed class NoSuchElementException : InvalidOperationException
     /// <summary>
     /// Reports the failure with a general message when no further detail is known.
     /// </summary>
-    public NoSuchElementException() : this("The XPath did not match any UI Automation element.")
+    public NoSuchElementException() : this("The XPath did not match any element.")
     {
     }
 

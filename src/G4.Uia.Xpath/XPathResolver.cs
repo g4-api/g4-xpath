@@ -3,9 +3,10 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 
 using G4.Uia.Xpath.Context;
-using G4.Uia.Xpath.Evaluation;
 using G4.Uia.Xpath.Execution;
 using G4.Uia.Xpath.Planning;
+using G4.Xpath.Core;
+using G4.Xpath.Core.Evaluation;
 
 using UIAutomationClient;
 
@@ -18,7 +19,7 @@ namespace G4.Uia.Xpath;
 /// Reuse an instance for compiled queries. Keep automation work off the target application's UI thread.
 /// Each call owns its projection and leaves the returned COM references with the caller.
 /// </remarks>
-public sealed class XPathResolver : IXPathSearchContext
+public sealed class XPathResolver : IXPathSearchContext<XPathElement>
 {
     #region *** Fields       ***
 

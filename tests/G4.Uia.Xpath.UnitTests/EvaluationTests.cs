@@ -1,7 +1,7 @@
 using System.Xml;
 
-using G4.Uia.Xpath.Evaluation;
 using G4.Uia.Xpath.Planning;
+using G4.Xpath.Core.Evaluation;
 
 namespace G4.Uia.Xpath.UnitTests;
 
@@ -77,7 +77,11 @@ public sealed class EvaluationTests
         {
             // Act: compile with the rules of the selected mode.
             var plan = QueryPlanner.NewPlan(expression, isCompatible, optimize: false);
-            var evaluate = evaluator.NewExpression(plan.Expression, query);
+            var evaluate = evaluator.NewExpression(
+                plan.Expression,
+                query.Namespaces,
+                query.Variables.Keys
+            );
             var result = evaluate(tree.DocumentElement!, query.Variables);
 
             // Assert: every expression has exactly one scalar result.

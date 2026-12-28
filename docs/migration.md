@@ -37,11 +37,25 @@ Keep UIA work on a client thread separate from the target UI thread. Reuse the c
 
 ## Move from Uia.Xpath
 
-The package `Uia.Xpath` continues as `G4.Uia.Xpath`. The API is the same. The package ID, the assembly and the namespace have the new name.
+The package `Uia.Xpath` continues as `G4.Uia.Xpath`. The search methods and their results are the same. The package ID, the assembly and the namespaces have new names.
 
 1. Replace the reference with `dotnet remove package Uia.Xpath` and `dotnet add package G4.Uia.Xpath`.
 2. Change `using Uia.Xpath;` to `using G4.Uia.Xpath;`.
-3. Rebuild every assembly that uses the library. An assembly built against `Uia.Xpath` does not load the new one.
+3. Add `using G4.Xpath.Core;` where the code uses a type from the next table.
+4. Rebuild every assembly that uses the library. An assembly built against `Uia.Xpath` does not load the new one.
+
+These types moved to the shared package `G4.Xpath.Core`, which NuGet installs with `G4.Uia.Xpath`.
+
+| Before | After |
+| --- | --- |
+| `Uia.Xpath.XPathModes` | `G4.Xpath.Core.XPathModes` |
+| `Uia.Xpath.XPathDiagnostics` | `G4.Xpath.Core.XPathDiagnostics` |
+| `Uia.Xpath.InvalidSelectorException` | `G4.Xpath.Core.InvalidSelectorException` |
+| `Uia.Xpath.NoSuchElementException` | `G4.Xpath.Core.NoSuchElementException` |
+| `Uia.Xpath.StaleElementReferenceException` | `G4.Xpath.Core.StaleElementReferenceException` |
+| `Uia.Xpath.IXPathSearchContext` | `G4.Xpath.Core.IXPathSearchContext<XPathElement>` |
+
+An error during evaluation, such as text that cannot be converted to a number, now raises `InvalidSelectorException`. It raised a SaxonCS exception before.
 
 ## Upgrade from an earlier version
 

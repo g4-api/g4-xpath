@@ -27,7 +27,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="SaxonCS-HE" Version="13.1.0" />
+		<ProjectReference Include="../G4.Xpath.Core/G4.Xpath.Core.csproj" />
 		<InternalsVisibleTo Include="G4.Uia.Xpath.UnitTests" />
 		<InternalsVisibleTo Include="G4.Uia.Xpath.CompatibilityTests" />
 	</ItemGroup>

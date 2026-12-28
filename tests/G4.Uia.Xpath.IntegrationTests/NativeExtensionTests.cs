@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 
 using G4.Uia.Xpath.TestApplication;
+using G4.Xpath.Core;
 
 using UIAutomationClient;
 

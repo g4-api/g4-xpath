@@ -91,6 +91,7 @@ Paste this entire example into **Program.cs**. Save with **Ctrl+S** and return t
 
 ```csharp
 using G4.Uia.Xpath;
+using G4.Xpath.Core;
 
 using UIAutomationClient;
 

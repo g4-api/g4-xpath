@@ -7,7 +7,8 @@
 | Unit | 57 | All thirteen axes, predicates, sets, functions, maps, arrays, higher-order expressions and resource policy |
 | Compatibility | 66 | Aliases, root markers, current and parent steps, quoted literals and ObjectModel |
 | Integration | 245 | All axes on live controls, complex predicates, sequences, security, aliases and provider lifecycle |
-| Total | 368 | All cases passed in the Release run with zero skips |
+| Core | 32 | Type conversion rules, selector errors, bindings, plan reuse, tokens and blocked functions |
+| Total | 400 | All cases passed in the Release run with zero skips |
 
 The integration suite launches its own Windows Forms provider. It checks repeated controls in separate groups and compares optimized searches with the full evaluator. The [benchmark results](performance.md) add real application comparisons. The suite is a regression sample and does not certify the entire W3C conformance corpus.
 

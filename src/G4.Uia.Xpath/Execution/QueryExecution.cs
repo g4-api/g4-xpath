@@ -6,6 +6,7 @@ using System.Xml;
 using G4.Uia.Xpath.Planning;
 using G4.Uia.Xpath.Projection;
 using G4.Uia.Xpath.Properties;
+using G4.Xpath.Core;
 
 using UIAutomationClient;
 

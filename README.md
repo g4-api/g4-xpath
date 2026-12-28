@@ -87,7 +87,7 @@ Console.WriteLine(group.FindAllByXpath("//Button", strict).Count);
 Console.WriteLine(group.FindAllByXpath("//Button").Count);
 ```
 
-The two-row fixture prints `4` and then `2`. The override leaves the group’s own settings unchanged.
+The two-row fixture prints `4` and then `2`. Import `G4.Xpath.Core` for `XPathModes`, which all G4 XPath libraries share. The override leaves the group’s own settings unchanged.
 
 UIA does not expose the creating client on a native element. For a window obtained through `ElementFromHandle` or `FindFirst`, use `automation.AttachResolver(window)` to share the client’s settings. Otherwise an unassociated control gets its own default. A managed reference keeps its existing resolver when a search returns it again.
 

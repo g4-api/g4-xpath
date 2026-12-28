@@ -1,4 +1,5 @@
 using G4.Uia.Xpath.Planning;
+using G4.Xpath.Core;
 
 using UIAutomationClient;
 

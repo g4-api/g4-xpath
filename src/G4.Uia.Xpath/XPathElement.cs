@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 
 using G4.Uia.Xpath.Context;
+using G4.Xpath.Core;
 
 using UIAutomationClient;
 
@@ -10,7 +11,7 @@ namespace G4.Uia.Xpath;
 /// Keeps a live control and its enclosing document together across chained XPath searches.
 /// </summary>
 /// <remarks>Each call reads fresh UIA state. Retaining this wrapper never retains an XML projection.</remarks>
-public sealed class XPathElement : IXPathSearchContext
+public sealed class XPathElement : IXPathSearchContext<XPathElement>
 {
     #region *** Fields       ***
 

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 
 using G4.Uia.Xpath.Context;
+using G4.Xpath.Core;
 
 using UIAutomationClient;
 

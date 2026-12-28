@@ -1,8 +1,8 @@
 using System.Xml;
 
-using G4.Uia.Xpath.Evaluation;
 using G4.Uia.Xpath.Planning;
 using G4.Uia.Xpath.Properties;
+using G4.Xpath.Core.Evaluation;
 
 namespace G4.Uia.Xpath.UnitTests;
 
@@ -40,7 +40,11 @@ public sealed class PropertyAliasTests
         // Act: compile the complete sequence once and preserve every occurrence in XPath order.
         var plan = QueryPlanner.NewPlan(source, compatibility: true, optimize: false);
         var evaluator = new SaxonEvaluator();
-        var evaluate = evaluator.NewExpression(plan.Expression, query);
+        var evaluate = evaluator.NewExpression(
+            plan.Expression,
+            query.Namespaces,
+            query.Variables.Keys
+        );
         var values = evaluate(root, query.Variables);
 
         // Assert: both syntaxes use one projected attribute per distinct native property.

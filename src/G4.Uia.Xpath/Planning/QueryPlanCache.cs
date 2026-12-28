@@ -1,7 +1,9 @@
 using System.Text.Json;
 using System.Xml;
 
-using G4.Uia.Xpath.Evaluation;
+using G4.Xpath.Core;
+using G4.Xpath.Core.Evaluation;
+using G4.Xpath.Core.Planning;
 
 namespace G4.Uia.Xpath.Planning;
 
@@ -18,11 +20,8 @@ internal sealed class QueryPlanCache
     // Share the evaluator's processor while each invocation loads a separate selector.
     private readonly IXPathEvaluator _evaluator;
 
-    // Only compilation and eviction run under this dictionary's lock.
-    private readonly Dictionary<string, CompiledPlan> _plans = [];
-
-    // Insertion order gives bounded, deterministic eviction.
-    private readonly Queue<string> _keys = new();
+    // The shared cache owns locking and eviction. This class owns the key and the compilation.
+    private readonly PlanCache<CompiledPlan> _plans;
 
     #endregion
 
@@ -33,6 +32,7 @@ internal sealed class QueryPlanCache
         // Keep both dependencies for the cache lifetime because every key assumes the same settings.
         _options = options;
         _evaluator = evaluator;
+        _plans = new PlanCache<CompiledPlan>(options.CacheCapacity);
     }
 
     #endregion
@@ -41,15 +41,15 @@ internal sealed class QueryPlanCache
 
     internal CompiledPlan GetPlan(XPathQuery query, XPathDiagnostics report)
     {
-        // Hide the compiler's own exception type from every caller.
+        // The evaluator already reports compiler failures as selector errors.
         try
         {
             return GetCompiledPlan(query, report);
         }
-        catch (Exception e) when (e is Saxon.Api.SaxonApiException || (query?.Origin != null && e is FormatException))
+        catch (FormatException e) when (query?.Origin != null && e is not InvalidSelectorException)
         {
             // Native overloads keep their published FormatException for planner failures.
-            // Preserve the compiler's diagnostic while keeping the engine out of the public contract.
+            // The XPath-only search API reports them as selector errors.
             throw new InvalidSelectorException(e.Message, e);
         }
     }
@@ -76,45 +76,30 @@ internal sealed class QueryPlanCache
             Names = query.Variables.Keys.Order(StringComparer.Ordinal)
         });
 
-        lock (_plans)
-        {
-            // Keep exactly one compiled expression per static context.
-            if (_plans.TryGetValue(key, out var existing))
+        // Compile only when no equal request came before. Failed plans are never stored.
+        var compiled = _plans.GetPlan(
+            key,
+            newPlan: () =>
             {
-                report.CacheHit = true;
+                // Only a context-independent predicate can be evaluated against an isolated candidate.
+                var isCompatible = _options.Mode == XPathModes.Compatibility;
+                var plan = QueryPlanner.NewPlan(
+                    query.Expression,
+                    isCompatible,
+                    isOptimized,
+                    isDesktopRoot
+                );
 
-                // A hit reuses the compiled selector and skips the planner.
-                return existing;
-            }
+                // Attach the evaluators that the selected strategy needs.
+                return NewCompiledPlan(plan, query);
+            },
+            isHit: out var isHit
+        );
 
-            // Only a context-independent predicate can be evaluated against an isolated candidate.
-            var isCompatible = _options.Mode == XPathModes.Compatibility;
-            var plan = QueryPlanner.NewPlan(
-                query.Expression,
-                isCompatible,
-                isOptimized,
-                isDesktopRoot
-            );
+        // Tell the caller whether this request avoided a compilation.
+        report.CacheHit = isHit;
 
-            // Compile before inserting the key so failed plans never evict working entries.
-            var compiled = NewCompiledPlan(plan, query);
-
-            // Cache only successful compilations. Eviction never holds on to root or variable values.
-            if (_options.CacheCapacity > 0)
-            {
-                // Evict in insertion order under the same lock used by lookups.
-                if (_plans.Count >= _options.CacheCapacity)
-                {
-                    _plans.Remove(_keys.Dequeue());
-                }
-
-                _keys.Enqueue(key);
-                _plans.Add(key, compiled);
-            }
-
-            // The plan works for this call even when caching is disabled.
-            return compiled;
-        }
+        return compiled;
 
         // Both plan inspection and execution use this validation before storing any state.
         // Attribute malformed nested values to their owning query so callers can locate the input.
@@ -156,9 +141,9 @@ internal sealed class QueryPlanCache
             : plan.Expression;
 
         // Compile the complete expression even when separate parts replace it, to report every error.
-        var evaluate = _evaluator.NewExpression(expression, query);
+        var evaluate = NewEvaluation(expression);
         var steps = GetStepExpressions(plan)
-            .Select(step => _evaluator.NewExpression(step, query));
+            .Select(NewEvaluation);
 
         // The sides of a union are complete plans of their own.
         return new CompiledPlan(
@@ -167,6 +152,17 @@ internal sealed class QueryPlanCache
             Steps: [.. steps],
             Operands: [.. plan.Operands.Select(operand => NewCompiledPlan(operand, query))]
         );
+
+        // Compiles one part of the plan with the static bindings of the query.
+        // The variable values are read later, on every call.
+        Func<XmlNode, IReadOnlyDictionary<string, object>, object[]> NewEvaluation(string expression)
+        {
+            return _evaluator.NewExpression(
+                expression,
+                query.Namespaces,
+                query.Variables.Keys
+            );
+        }
 
         // Lists the child steps of a route, followed by its tail when no native search covers it.
         // Other strategies have no steps, so the list is empty.

@@ -1,4 +1,4 @@
-namespace G4.Uia.Xpath;
+namespace G4.Xpath.Core;
 
 /// <summary>
 /// Names the supported locator modes.

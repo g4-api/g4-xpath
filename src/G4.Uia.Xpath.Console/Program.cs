@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Text.Json;
 
+using G4.Xpath.Core;
+
 using UIAutomationClient;
 
 using Terminal = System.Console;

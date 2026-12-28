@@ -52,7 +52,7 @@ Each method also accepts a resolver immediately after the XPath, as in `row.TryF
 
 ### Original API
 
-Both `XPathResolver` and `XPathElement` implement `IXPathSearchContext`.
+Both `XPathResolver` and `XPathElement` implement `IXPathSearchContext<XPathElement>` from the `G4.Xpath.Core` namespace.
 
 | Call | Result |
 | --- | --- |

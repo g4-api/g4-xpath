@@ -1,4 +1,4 @@
-namespace G4.Uia.Xpath;
+namespace G4.Xpath.Core;
 
 /// <summary>
 /// Indicates an invalid XPath expression or a locator that selects non-element items.
