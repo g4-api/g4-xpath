@@ -18,8 +18,8 @@ permissions:
 env:
   DOTNET_VERSION: '10.0.x'
   BUILD_CONFIGURATION: Release
-  SOLUTION: Uia.Xpath.slnx
-  PROJECT: src/Uia.Xpath/Uia.Xpath.csproj
+  SOLUTION: g4-xpath.slnx
+  PROJECT: src/G4.Uia.Xpath/G4.Uia.Xpath.csproj
 
 jobs:
   BuildAndTest:
@@ -58,7 +58,7 @@ jobs:
         shell: pwsh
         run: |
           foreach ($suite in 'UnitTests', 'CompatibilityTests', 'IntegrationTests') {
-            $report = Get-ChildItem "tests/Uia.Xpath.$suite/TestResults/*.trx" | Select-Object -First 1
+            $report = Get-ChildItem "tests/G4.Uia.Xpath.$suite/TestResults/*.trx" | Select-Object -First 1
             if (!$report) { throw "No test report for $suite." }
             $counts = ([xml](Get-Content $report.FullName -Raw)).TestRun.ResultSummary.Counters
             if ([int]$counts.total -eq 0 -or $counts.passed -ne $counts.total) {
@@ -85,8 +85,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $project = Join-Path $consumer 'Consumer.csproj'
           (Get-Content $project -Raw).Replace('net10.0', 'net10.0-windows') | Set-Content $project
-          Copy-Item src/Uia.Xpath.Console/Program.cs $consumer -Force
-          dotnet add $project package Uia.Xpath --version $env:BUILD_VERSION --no-restore
+          Copy-Item src/G4.Uia.Xpath.Console/Program.cs $consumer -Force
+          dotnet add $project package G4.Uia.Xpath --version $env:BUILD_VERSION --no-restore
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet build $project -c Release "-p:RestoreAdditionalProjectSources=$PWD/artifacts"
 
@@ -94,11 +94,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: nuget-package
-          path: artifacts/Uia.Xpath.*.nupkg
+          path: artifacts/G4.Uia.Xpath.*.nupkg
           if-no-files-found: error
 
   Publish:
-    name: Publish Uia.Xpath ${{ needs.BuildAndTest.outputs.version }}
+    name: Publish G4.Uia.Xpath ${{ needs.BuildAndTest.outputs.version }}
     needs: BuildAndTest
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -126,12 +126,12 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) {
             throw 'Configure the NUGET_PUBLIC_KEY Actions secret for this repository.'
           }
-          dotnet nuget push "artifacts/Uia.Xpath.$env:BUILD_VERSION.nupkg" --source $env:NUGET_SOURCE --api-key $env:NUGET_API_KEY --skip-duplicate
+          dotnet nuget push "artifacts/G4.Uia.Xpath.$env:BUILD_VERSION.nupkg" --source $env:NUGET_SOURCE --api-key $env:NUGET_API_KEY --skip-duplicate
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$BUILD_VERSION" "artifacts/Uia.Xpath.$BUILD_VERSION.nupkg" \
+          gh release create "v$BUILD_VERSION" "artifacts/G4.Uia.Xpath.$BUILD_VERSION.nupkg" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Uia.Xpath v$BUILD_VERSION" --generate-notes
+            --title "G4.Uia.Xpath v$BUILD_VERSION" --generate-notes

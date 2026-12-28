@@ -13,19 +13,19 @@ The integration suite launches its own Windows Forms provider. It checks repeate
 
 ## Pattern property coverage
 
-The [unit tests](../tests/Uia.Xpath.UnitTests/PropertyAliasTests.cs) assign distinct values to all native properties.
+The [unit tests](../tests/G4.Uia.Xpath.UnitTests/PropertyAliasTests.cs) assign distinct values to all native properties.
 They check all 343 dotted aliases using both attribute syntaxes, strict mode and wildcard projection.
-The [50 live pattern cases](../tests/Uia.Xpath.IntegrationTests/PropertyAliasTests.cs) compare the native and
+The [50 live pattern cases](../tests/G4.Uia.Xpath.IntegrationTests/PropertyAliasTests.cs) compare the native and
 alias forms, check all 35 pattern availability flags, compare coordinates against UIA and read live edit ranges.
 The fixture adds a check box, slider and progress bar for these tests only.
 
-The fixture does not implement every UIA interface. [Provider tests](../tests/Uia.Xpath.UnitTests/PatternReaderTests.cs)
+The fixture does not implement every UIA interface. [Provider tests](../tests/G4.Uia.Xpath.UnitTests/PatternReaderTests.cs)
 supply deterministic caret, composition, child range and extended style results, including duplicate BSTR names,
 unavailable points, collection limits and cancellation. See the [full mapping](property-aliases.md).
 
 ## Live coverage
 
-The [105 data rows](live-cases.md) pair exact expressions with expected scalar results, ordered names, rejection types or element counts. These cases run through the raw resolver, the wrapper and the native extensions. The [native extension tests](../tests/Uia.Xpath.IntegrationTests/NativeExtensionTests.cs) add 11 cases for inheritance, overrides, native acquisition, reference reuse, garbage collection, concurrent clients, errors and stale redirects. The [search context tests](../tests/Uia.Xpath.IntegrationTests/SearchContextTests.cs) add 72 cases for window isolation, desktop paths, parent steps, unions, redirects, stale references, empty matches and strategy parity. Seven additional tests exercise the following scenarios.
+The [105 data rows](live-cases.md) pair exact expressions with expected scalar results, ordered names, rejection types or element counts. These cases run through the raw resolver, the wrapper and the native extensions. The [native extension tests](../tests/G4.Uia.Xpath.IntegrationTests/NativeExtensionTests.cs) add 11 cases for inheritance, overrides, native acquisition, reference reuse, garbage collection, concurrent clients, errors and stale redirects. The [search context tests](../tests/G4.Uia.Xpath.IntegrationTests/SearchContextTests.cs) add 72 cases for window isolation, desktop paths, parent steps, unions, redirects, stale references, empty matches and strategy parity. Seven additional tests exercise the following scenarios.
 
 | Test | Failure it detects |
 | --- | --- |

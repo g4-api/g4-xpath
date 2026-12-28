@@ -1,12 +1,12 @@
-# Uia.Xpath
+# G4.Uia.Xpath
 
-[![NuGet version](https://img.shields.io/nuget/v/Uia.Xpath?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Uia.Xpath)
-[![Build status](https://img.shields.io/github/actions/workflow/status/g4-api/uia-xpath/release-pipeline.yml?branch=main&logo=github&label=build)](https://github.com/g4-api/uia-xpath/actions/workflows/release-pipeline.yml)
-[![License](https://img.shields.io/github/license/g4-api/uia-xpath?label=license)](LICENSE)
+[![NuGet version](https://img.shields.io/nuget/v/G4.Uia.Xpath?logo=nuget&label=NuGet)](https://www.nuget.org/packages/G4.Uia.Xpath)
+[![Build status](https://img.shields.io/github/actions/workflow/status/g4-api/g4-xpath/release-pipeline.yml?branch=main&logo=github&label=build)](https://github.com/g4-api/g4-xpath/actions/workflows/release-pipeline.yml)
+[![License](https://img.shields.io/github/license/g4-api/g4-xpath?label=license)](LICENSE)
 
 Search live Windows UI Automation (UIA) trees with XPath 3.1. The .NET 10 library adds XPath methods directly to `IUIAutomation` and `IUIAutomationElement` through C# extensions. The console supports interactive queries and execution diagnostics.
 
-**New to Uia.Xpath?** Follow the [six-module learning path](docs/learning-path/README.md) to find the right **Save** button in a two-row Windows form, run a C# example and compare query strategies. Each step includes a screenshot and an expected result.
+**New to G4.Uia.Xpath?** Follow the [six-module learning path](docs/learning-path/README.md) to find the right **Save** button in a two-row Windows form, run a C# example and compare query strategies. Each step includes a screenshot and an expected result.
 
 ## Highlights
 
@@ -20,7 +20,7 @@ Search live Windows UI Automation (UIA) trees with XPath 3.1. The .NET 10 librar
 Use a Windows project targeting `net10.0-windows`. The package includes the UI Automation COM interop assembly and restores SaxonCS-HE as a dependency.
 
 ```powershell
-dotnet add package Uia.Xpath
+dotnet add package G4.Uia.Xpath
 ```
 
 ## Build and run
@@ -37,9 +37,9 @@ dotnet test -c Release --no-build
 3. Open Notepad and run a query.
 
 ```powershell
-dotnet run -c Release --project src/Uia.Xpath.Console -- --process notepad --xpath "//Button"
-dotnet run -c Release --project src/Uia.Xpath.Console -- --process notepad --xpath "count(//Button)" --evaluate
-dotnet run -c Release --project src/Uia.Xpath.Console -- --process notepad --xpath "//Button[last()]" --explain
+dotnet run -c Release --project src/G4.Uia.Xpath.Console -- --process notepad --xpath "//Button"
+dotnet run -c Release --project src/G4.Uia.Xpath.Console -- --process notepad --xpath "count(//Button)" --evaluate
+dotnet run -c Release --project src/G4.Uia.Xpath.Console -- --process notepad --xpath "//Button[last()]" --explain
 ```
 
 Omit `--xpath` for an interactive session. A blank line exits. Use `--full` to disable planner shortcuts, `--strict` for standard XPath scope, or `--view Raw`, `--view Control` or `--view Content` for an explicit view. Omitting the process selects the desktop. Prefer a window root or a path that starts with `/Desktop/Window[@Name='...']` to avoid expensive system-wide searches.
@@ -52,7 +52,7 @@ Open the two-row window from [Module 1](docs/learning-path/01-build-and-launch.m
 using System;
 using System.Linq;
 
-using Uia.Xpath;
+using G4.Uia.Xpath;
 
 using UIAutomationClient;
 

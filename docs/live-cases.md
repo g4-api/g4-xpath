@@ -1,10 +1,10 @@
 # Live XPath test cases
 
-These are the inputs and expected results for the 105 data rows in [LiveExpressionTests.cs](../tests/Uia.Xpath.IntegrationTests/LiveExpressionTests.cs). The [search context tests](../tests/Uia.Xpath.IntegrationTests/SearchContextTests.cs) also check chained searches and desktop redirects. See [Validation](validation.md) for the full run.
+These are the inputs and expected results for the 105 data rows in [LiveExpressionTests.cs](../tests/G4.Uia.Xpath.IntegrationTests/LiveExpressionTests.cs). The [search context tests](../tests/G4.Uia.Xpath.IntegrationTests/SearchContextTests.cs) also check chained searches and desktop redirects. See [Validation](validation.md) for the full run.
 
 ## Fixture
 
-The [Windows Forms application](../tests/Uia.Xpath.TestApplication/Program.cs) creates a borderless window. In UI Automation (UIA), the two groups each contain two buttons and one editable field. A separate password field sits directly under the window.
+The [Windows Forms application](../tests/G4.Uia.Xpath.TestApplication/Program.cs) creates a borderless window. In UI Automation (UIA), the two groups each contain two buttons and one editable field. A separate password field sits directly under the window.
 
 ```text
 Window "XPath fixture"

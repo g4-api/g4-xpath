@@ -2,7 +2,7 @@
 
 [⬅ Back to overview](README.md)
 
-Start with the symptom closest to what you see. Run the commands in PowerShell from the directory containing `Uia.Xpath.slnx`.
+Start with the symptom closest to what you see. Run the commands in PowerShell from the directory containing `g4-xpath.slnx`.
 
 ## The build cannot find a compatible SDK
 
@@ -14,7 +14,7 @@ Start with the symptom closest to what you see. Run the commands in PowerShell f
 
 1. Run `dotnet --list-sdks` and look for a 10.x entry.
 2. Run `dotnet --list-runtimes` and check for `Microsoft.WindowsDesktop.App 10.x`.
-3. Install the missing .NET 10 Windows components. Reopen PowerShell and run `dotnet restore` followed by `dotnet build Uia.Xpath.slnx -c Release`.
+3. Install the missing .NET 10 Windows components. Reopen PowerShell and run `dotnet restore` followed by `dotnet build g4-xpath.slnx -c Release`.
 4. If restore fails, check package source access with `dotnet nuget list source`. The library uses `SaxonCS-HE` version `13.1.0`.
 
 Return to [Module 1](01-build-and-launch.md).
@@ -27,16 +27,16 @@ Return to [Module 1](01-build-and-launch.md).
 
 **Fix:**
 
-1. Run `Test-Path .\Uia.Xpath.slnx`. If it returns False, change to the solution directory.
+1. Run `Test-Path .\g4-xpath.slnx`. If it returns False, change to the solution directory.
 2. Restore the variables and check the executable path with the block below.
 3. If the result is False, rebuild as described in [Module 1](01-build-and-launch.md).
 4. Pass an expression after `--xpath`. To enter interactive mode, omit the whole option. The console reports a missing value when an option has no argument.
 
 ```powershell
-$cli = '.\src\Uia.Xpath.Console\bin\Release\net10.0-windows\Uia.Xpath.Console.exe'
-$target = 'Uia.Xpath.TestApplication'
+$cli = '.\src\G4.Uia.Xpath.Console\bin\Release\net10.0-windows\G4.Uia.Xpath.Console.exe'
+$target = 'G4.Uia.Xpath.TestApplication'
 $query = @('--process', $target, '--evaluate', '--xpath')
-$tests = 'tests/Uia.Xpath.IntegrationTests'
+$tests = 'tests/G4.Uia.Xpath.IntegrationTests'
 Test-Path $cli
 ```
 
@@ -49,7 +49,7 @@ Test-Path $cli
 **Fix:**
 
 1. Wait for any live tests or benchmarks to finish.
-2. Run `Get-Process Uia.Xpath.TestApplication -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle`.
+2. Run `Get-Process G4.Uia.Xpath.TestApplication -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle`.
 3. If no instance exists, start the fixture in [Module 1](01-build-and-launch.md). If several exist, close only the extra test windows you launched.
 4. If you reopened PowerShell, identify your own window by its process ID. Use `$fixture = Get-Process -Id 1234` with that ID in place of `1234` before using the cleanup command.
 

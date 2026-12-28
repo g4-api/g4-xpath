@@ -2,7 +2,7 @@
 
 ## Extend an existing UIA client
 
-Import `Uia.Xpath` alongside `UIAutomationClient`. If you already have a window handle, attach your client’s settings to its native element once.
+Import `G4.Uia.Xpath` alongside `UIAutomationClient`. If you already have a window handle, attach your client’s settings to its native element once.
 
 ```csharp
 var automation = new CUIAutomation8();
@@ -35,6 +35,14 @@ All original overloads remain available. In particular, `resolver.FindElement(na
 
 Keep UIA work on a client thread separate from the target UI thread. Reuse the client for compiled plans.
 
+## Move from Uia.Xpath
+
+The package `Uia.Xpath` continues as `G4.Uia.Xpath`. The API is the same. The package ID, the assembly and the namespace have the new name.
+
+1. Replace the reference with `dotnet remove package Uia.Xpath` and `dotnet add package G4.Uia.Xpath`.
+2. Change `using Uia.Xpath;` to `using G4.Uia.Xpath;`.
+3. Rebuild every assembly that uses the library. An assembly built against `Uia.Xpath` does not load the new one.
+
 ## Upgrade from an earlier version
 
 No public signature was removed or changed. Check these behavior changes:
@@ -45,7 +53,7 @@ No public signature was removed or changed. Check these behavior changes:
 
 ## Adopt the resolver
 
-1. Run `dotnet add package Uia.Xpath` in your Windows project. For source builds, reference the [library project](../src/Uia.Xpath/Uia.Xpath.csproj) and the bundled UIAutomationClient interop assembly.
+1. Run `dotnet add package G4.Uia.Xpath` in your Windows project. For source builds, reference the [library project](../src/G4.Uia.Xpath/G4.Uia.Xpath.csproj) and the bundled UIAutomationClient interop assembly.
 2. Use the automatic default or call `automation.NewResolver(options)` for custom settings.
 3. Call `automation.AttachResolver(nativeWindow)` for a session window. Use `XPathQuery` when a call needs variables, namespaces, a different view or cancellation.
 4. Dispatch OCR and coordinate locators separately.
@@ -57,7 +65,7 @@ The production projects have no reference to the server's domain or session asse
 
 ## Distribution
 
-The bundled [interop assembly](../lib/Interop.UIAutomationClient.dll) matches the server's Windows UIAutomationClient COM wrapper. Its SHA-256 is `08BCF1A10434EEF95846B1D6811E54EB14946A6856521B8BDED84AA7D229079E`. The server and Uia.Xpath share the [Apache 2.0 license](../LICENSE).
+The bundled [interop assembly](../lib/Interop.UIAutomationClient.dll) matches the server's Windows UIAutomationClient COM wrapper. Its SHA-256 is `08BCF1A10434EEF95846B1D6811E54EB14946A6856521B8BDED84AA7D229079E`. The server and G4.Uia.Xpath share the [Apache 2.0 license](../LICENSE).
 
 The library uses [SaxonCS-HE 13.1.0](https://www.nuget.org/packages/SaxonCS-HE/13.1.0) for XPath 3.1 compilation, typing and evaluation. The built-in .NET XPath engine covers XPath 1.0. Saxon supplies sequences, maps, arrays and higher-order functions without a separate Java runtime.
 
