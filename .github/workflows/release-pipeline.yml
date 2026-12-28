@@ -19,7 +19,6 @@ env:
   DOTNET_VERSION: '10.0.x'
   BUILD_CONFIGURATION: Release
   SOLUTION: g4-xpath.slnx
-  PROJECT: src/G4.Uia.Xpath/G4.Uia.Xpath.csproj
 
 jobs:
   BuildAndTest:
@@ -51,14 +50,21 @@ jobs:
       - name: Build
         run: dotnet build $env:SOLUTION -c $env:BUILD_CONFIGURATION --no-restore -p:Version=$env:BUILD_VERSION
 
-      - name: Run unit, compatibility and live UI Automation tests
+      - name: Run all unit, compatibility and live UI Automation tests
         run: dotnet test $env:SOLUTION -c $env:BUILD_CONFIGURATION --no-build --logger trx
 
       - name: Require passing results from every suite
         shell: pwsh
         run: |
-          foreach ($suite in 'UnitTests', 'CompatibilityTests', 'IntegrationTests') {
-            $report = Get-ChildItem "tests/G4.Uia.Xpath.$suite/TestResults/*.trx" | Select-Object -First 1
+          $suites = @(
+            'G4.Xpath.Core.UnitTests'
+            'G4.Sap.Xpath.UnitTests'
+            'G4.Uia.Xpath.UnitTests'
+            'G4.Uia.Xpath.CompatibilityTests'
+            'G4.Uia.Xpath.IntegrationTests'
+          )
+          foreach ($suite in $suites) {
+            $report = Get-ChildItem "tests/$suite/TestResults/*.trx" | Select-Object -First 1
             if (!$report) { throw "No test report for $suite." }
             $counts = ([xml](Get-Content $report.FullName -Raw)).TestRun.ResultSummary.Counters
             if ([int]$counts.total -eq 0 -or $counts.passed -ne $counts.total) {
@@ -74,8 +80,8 @@ jobs:
           path: tests/*/TestResults/*.trx
           if-no-files-found: error
 
-      - name: Pack the tested library
-        run: dotnet pack $env:PROJECT -c $env:BUILD_CONFIGURATION --no-build -p:Version=$env:BUILD_VERSION -o artifacts
+      - name: Pack the tested libraries
+        run: dotnet pack $env:SOLUTION -c $env:BUILD_CONFIGURATION --no-build -p:Version=$env:BUILD_VERSION -o artifacts
 
       - name: Verify package references from a standalone Windows project
         shell: pwsh
@@ -90,15 +96,40 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet build $project -c Release "-p:RestoreAdditionalProjectSources=$PWD/artifacts"
 
-      - name: Save the NuGet package
+      - name: Verify the SAP package from a standalone project
+        shell: pwsh
+        run: |
+          $consumer = Join-Path $env:RUNNER_TEMP 'SapConsumer'
+          dotnet new console --framework net10.0 --no-restore --output $consumer
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $project = Join-Path $consumer 'SapConsumer.csproj'
+          Copy-Item tests/G4.Sap.Xpath.UnitTests/FakeSapElement.cs $consumer
+          @'
+          using G4.Sap.Xpath;
+          using G4.Sap.Xpath.UnitTests;
+
+          // Run one locator through the packed engine. The fixture has two matching buttons.
+          var session = new XPathResolver().GetSession(FakeSapElement.NewSession());
+          var count = session.FindElements("//GuiButton[matches(@text, '^O')]").Count;
+          Console.WriteLine($"Matches: {count}");
+
+          return count == 2 ? 0 : 1;
+          '@ | Set-Content (Join-Path $consumer 'Program.cs')
+          dotnet add $project package G4.Sap.Xpath --version $env:BUILD_VERSION --no-restore
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet build $project -c Release "-p:RestoreAdditionalProjectSources=$PWD/artifacts"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet run --project $project -c Release --no-build
+
+      - name: Save the NuGet packages
         uses: actions/upload-artifact@v7
         with:
-          name: nuget-package
-          path: artifacts/G4.Uia.Xpath.*.nupkg
+          name: nuget-packages
+          path: artifacts/G4.*.nupkg
           if-no-files-found: error
 
   Publish:
-    name: Publish G4.Uia.Xpath ${{ needs.BuildAndTest.outputs.version }}
+    name: Publish ${{ needs.BuildAndTest.outputs.version }}
     needs: BuildAndTest
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -110,7 +141,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: nuget-package
+          name: nuget-packages
           path: artifacts
 
       - uses: actions/setup-dotnet@v6
@@ -126,12 +157,16 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) {
             throw 'Configure the NUGET_PUBLIC_KEY Actions secret for this repository.'
           }
-          dotnet nuget push "artifacts/G4.Uia.Xpath.$env:BUILD_VERSION.nupkg" --source $env:NUGET_SOURCE --api-key $env:NUGET_API_KEY --skip-duplicate
+          # Publish the core first, because both libraries depend on it.
+          foreach ($package in 'G4.Xpath.Core', 'G4.Uia.Xpath', 'G4.Sap.Xpath') {
+            dotnet nuget push "artifacts/$package.$env:BUILD_VERSION.nupkg" --source $env:NUGET_SOURCE --api-key $env:NUGET_API_KEY --skip-duplicate
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$BUILD_VERSION" "artifacts/G4.Uia.Xpath.$BUILD_VERSION.nupkg" \
+          gh release create "v$BUILD_VERSION" artifacts/G4.*."$BUILD_VERSION".nupkg \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "G4.Uia.Xpath v$BUILD_VERSION" --generate-notes
+            --title "G4 XPath v$BUILD_VERSION" --generate-notes
