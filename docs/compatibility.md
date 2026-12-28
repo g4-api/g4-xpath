@@ -46,7 +46,7 @@ The resolver keeps every qualifying intermediate branch and applies XPath predic
 
 Compatibility mode keeps the scope rules of the server. The following results follow standard XPath instead.
 
-| Locator | UiaDriverServer | Uia.Xpath |
+| Locator | UiaDriverServer | G4.Uia.Xpath |
 | --- | --- | --- |
 | `//Button[2]` | Second match overall | Second button under each parent |
 | `(//Button)[2]` | Error | Second match overall |

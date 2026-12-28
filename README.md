@@ -1,12 +1,23 @@
-# Uia.Xpath
+# G4 XPath
 
-[![NuGet version](https://img.shields.io/nuget/v/Uia.Xpath?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Uia.Xpath)
-[![Build status](https://img.shields.io/github/actions/workflow/status/g4-api/uia-xpath/release-pipeline.yml?branch=main&logo=github&label=build)](https://github.com/g4-api/uia-xpath/actions/workflows/release-pipeline.yml)
-[![License](https://img.shields.io/github/license/g4-api/uia-xpath?label=license)](LICENSE)
+[![G4.Uia.Xpath version](https://img.shields.io/nuget/v/G4.Uia.Xpath?logo=nuget&label=G4.Uia.Xpath)](https://www.nuget.org/packages/G4.Uia.Xpath)
+[![G4.Sap.Xpath version](https://img.shields.io/nuget/v/G4.Sap.Xpath?logo=nuget&label=G4.Sap.Xpath)](https://www.nuget.org/packages/G4.Sap.Xpath)
+[![Build status](https://img.shields.io/github/actions/workflow/status/g4-api/g4-xpath/release-pipeline.yml?branch=main&logo=github&label=build)](https://github.com/g4-api/g4-xpath/actions/workflows/release-pipeline.yml)
+[![License](https://img.shields.io/github/license/g4-api/g4-xpath?label=license)](LICENSE)
 
-Search live Windows UI Automation (UIA) trees with XPath 3.1. The .NET 10 library adds XPath methods directly to `IUIAutomation` and `IUIAutomationElement` through C# extensions. The console supports interactive queries and execution diagnostics.
+Search live user interfaces with XPath 3.1. The .NET 10 packages have one release version and share one engine.
 
-**New to Uia.Xpath?** Follow the [six-module learning path](docs/learning-path/README.md) to find the right **Save** button in a two-row Windows form, run a C# example and compare query strategies. Each step includes a screenshot and an expected result.
+| Package | Use |
+| --- | --- |
+| [G4.Uia.Xpath](https://www.nuget.org/packages/G4.Uia.Xpath) | Windows applications through UI Automation (UIA) |
+| [G4.Sap.Xpath](https://www.nuget.org/packages/G4.Sap.Xpath) | SAP GUI for Windows through SAP GUI Scripting |
+| [G4.Xpath.Core](https://www.nuget.org/packages/G4.Xpath.Core) | The shared engine, installed with both |
+
+For SAP GUI, follow the [SAP guide](docs/sap-guide.md). The rest of this page covers UI Automation.
+
+The UI Automation library adds XPath methods directly to `IUIAutomation` and `IUIAutomationElement` through C# extensions. The console supports interactive queries and execution diagnostics.
+
+**New to G4.Uia.Xpath?** Follow the [six-module learning path](docs/learning-path/README.md) to find the right **Save** button in a two-row Windows form, run a C# example and compare query strategies. Each step includes a screenshot and an expected result.
 
 ## Highlights
 
@@ -20,7 +31,7 @@ Search live Windows UI Automation (UIA) trees with XPath 3.1. The .NET 10 librar
 Use a Windows project targeting `net10.0-windows`. The package includes the UI Automation COM interop assembly and restores SaxonCS-HE as a dependency.
 
 ```powershell
-dotnet add package Uia.Xpath
+dotnet add package G4.Uia.Xpath
 ```
 
 ## Build and run
@@ -37,9 +48,9 @@ dotnet test -c Release --no-build
 3. Open Notepad and run a query.
 
 ```powershell
-dotnet run -c Release --project src/Uia.Xpath.Console -- --process notepad --xpath "//Button"
-dotnet run -c Release --project src/Uia.Xpath.Console -- --process notepad --xpath "count(//Button)" --evaluate
-dotnet run -c Release --project src/Uia.Xpath.Console -- --process notepad --xpath "//Button[last()]" --explain
+dotnet run -c Release --project src/G4.Uia.Xpath.Console -- --process notepad --xpath "//Button"
+dotnet run -c Release --project src/G4.Uia.Xpath.Console -- --process notepad --xpath "count(//Button)" --evaluate
+dotnet run -c Release --project src/G4.Uia.Xpath.Console -- --process notepad --xpath "//Button[last()]" --explain
 ```
 
 Omit `--xpath` for an interactive session. A blank line exits. Use `--full` to disable planner shortcuts, `--strict` for standard XPath scope, or `--view Raw`, `--view Control` or `--view Content` for an explicit view. Omitting the process selects the desktop. Prefer a window root or a path that starts with `/Desktop/Window[@Name='...']` to avoid expensive system-wide searches.
@@ -52,7 +63,7 @@ Open the two-row window from [Module 1](docs/learning-path/01-build-and-launch.m
 using System;
 using System.Linq;
 
-using Uia.Xpath;
+using G4.Uia.Xpath;
 
 using UIAutomationClient;
 
@@ -87,7 +98,7 @@ Console.WriteLine(group.FindAllByXpath("//Button", strict).Count);
 Console.WriteLine(group.FindAllByXpath("//Button").Count);
 ```
 
-The two-row fixture prints `4` and then `2`. The override leaves the group’s own settings unchanged.
+The two-row fixture prints `4` and then `2`. Import `G4.Xpath.Core` for `XPathModes`, which all G4 XPath libraries share. The override leaves the group’s own settings unchanged.
 
 UIA does not expose the creating client on a native element. For a window obtained through `ElementFromHandle` or `FindFirst`, use `automation.AttachResolver(window)` to share the client’s settings. Otherwise an unassociated control gets its own default. A managed reference keeps its existing resolver when a search returns it again.
 
@@ -98,6 +109,7 @@ UIA does not expose the creating client on a native element. For a window obtain
 | Planning and resource limits | [Architecture](docs/architecture.md) |
 | Expressions and results | [XPath reference](docs/xpath-reference.md) |
 | Pattern properties such as `@Legacy.Name` | [Property aliases](docs/property-aliases.md) |
+| SAP GUI adapter, attributes and scope | [SAP guide](docs/sap-guide.md) |
 | Tree views and aliases | [Compatibility](docs/compatibility.md) |
 | Integration, upgrades and licenses | [Migration](docs/migration.md) |
 | Timings and correctness | [Performance](docs/performance.md) |
