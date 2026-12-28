@@ -12,6 +12,25 @@ public sealed class SaxonEvaluatorTests
     // Holds text that is a number in one field only, so the two type rules give different results.
     private const string Markup = "<Screen><Field text='12' ready='true'/><Field text='abc' ready='true'/></Screen>";
 
+    [TestMethod(DisplayName = "Verify the document itself can be the starting point.")]
+    public void EvaluateDocumentContextTest()
+    {
+        // Arrange: compile a relative path that selects the root element only from the document.
+        var tree = new XmlDocument();
+        tree.LoadXml(Markup);
+        var evaluate = new SaxonEvaluator().NewExpression(
+            expression: "Screen",
+            namespaces: new Dictionary<string, string>(),
+            variables: []
+        );
+
+        // Act: start above the root element.
+        var result = evaluate(tree, new Dictionary<string, object>());
+
+        // Assert: the original element instance is returned.
+        Assert.AreSame(tree.DocumentElement, result.Single());
+    }
+
     [TestMethod(DisplayName = "Verify XPath 1.0 conversions keep locators that compare mixed text.")]
     #region *** Data Set ***
     [DataRow("count(//Field[@text>5])", "1")]

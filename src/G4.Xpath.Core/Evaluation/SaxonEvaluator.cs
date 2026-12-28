@@ -109,9 +109,13 @@ internal sealed class SaxonEvaluator : IXPathEvaluator
             // Wrapping preserves XmlElement identity without synthetic attributes in the XPath data.
             // Each selector owns its context item, so simultaneous queries cannot overwrite it.
             var builder = _processor.NewDocumentBuilder();
-            var document = builder.Wrap(context.OwnerDocument!);
+            var document = builder.Wrap(context as XmlDocument ?? context.OwnerDocument!);
             var selector = executable.Load();
-            selector.ContextItem = builder.Wrap(document, context);
+
+            // A document can be the context itself. It is wrapped already and has no owner.
+            selector.ContextItem = context is XmlDocument
+                ? document
+                : builder.Wrap(document, context);
 
             // Bind the current values only after loading a fresh selector for this invocation.
             foreach (var binding in values)

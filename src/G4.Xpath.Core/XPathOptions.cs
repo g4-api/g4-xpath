@@ -16,6 +16,11 @@ public abstract class XPathOptions
     public string Mode { get; init; } = XPathModes.Compatibility;
 
     /// <summary>
+    /// Allows faster searches that skip reading the whole tree for proven expression shapes.
+    /// </summary>
+    public bool EnableOptimization { get; init; } = true;
+
+    /// <summary>
     /// Enables collection of detailed timings and counters.
     /// </summary>
     public bool EnableDiagnostics { get; init; }

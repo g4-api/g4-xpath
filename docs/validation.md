@@ -7,8 +7,9 @@
 | Unit | 57 | All thirteen axes, predicates, sets, functions, maps, arrays, higher-order expressions and resource policy |
 | Compatibility | 66 | Aliases, root markers, current and parent steps, quoted literals and ObjectModel |
 | Integration | 245 | All axes on live controls, complex predicates, sequences, security, aliases and provider lifecycle |
-| Core | 32 | Type conversion rules, selector errors, bindings, plan reuse, tokens and blocked functions |
-| Total | 400 | All cases passed in the Release run with zero skips |
+| Core | 33 | Type conversion rules, selector errors, bindings, plan reuse, tokens and blocked functions |
+| SAP | 147 | XPath 1.0 results, relative steps, attribute reads, passwords, limits and evaluation on another thread |
+| Total | 548 | All cases passed in the Release run with zero skips |
 
 The integration suite launches its own Windows Forms provider. It checks repeated controls in separate groups and compares optimized searches with the full evaluator. The [benchmark results](performance.md) add real application comparisons. The suite is a regression sample and does not certify the entire W3C conformance corpus.
 
@@ -37,6 +38,10 @@ The [105 data rows](live-cases.md) pair exact expressions with expected scalar r
 | FindStaleRootTest | Returning an old result after the provider exits |
 | EvaluateNestedValuesTest | Flattened array members, dropped empty sequences or lost live references |
 | RejectInvalidLocatorTest | Partial results from invalid locators or a poisoned plan cache |
+
+## SAP coverage
+
+The [SAP tests](../tests/G4.Sap.Xpath.UnitTests/DriverCompatibilityTests.cs) use a session tree in memory. They run 76 locators with and without the direct strategies and compare the ordered identifiers with an independent XPath 1.0 evaluation. The [relative step tests](../tests/G4.Sap.Xpath.UnitTests/XPathResolverTests.cs) cover paths from an element. The suite does not start SAP GUI.
 
 ## Run the tests
 

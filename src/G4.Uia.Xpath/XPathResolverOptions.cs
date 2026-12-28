@@ -15,11 +15,6 @@ public sealed class XPathResolverOptions : XPathOptions
     public string TreeView { get; init; } = AutomationTreeViews.DriverDefault;
 
     /// <summary>
-    /// Allows native candidate selection for proven expression shapes.
-    /// </summary>
-    public bool EnableOptimization { get; init; } = true;
-
-    /// <summary>
     /// Limits UTF-16 characters per text range or combined range collection. Oversize results fail the query.
     /// </summary>
     public int MaximumTextLength { get; init; } = 1_048_576;

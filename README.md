@@ -1,10 +1,21 @@
-# G4.Uia.Xpath
+# G4 XPath
 
-[![NuGet version](https://img.shields.io/nuget/v/G4.Uia.Xpath?logo=nuget&label=NuGet)](https://www.nuget.org/packages/G4.Uia.Xpath)
+[![G4.Uia.Xpath version](https://img.shields.io/nuget/v/G4.Uia.Xpath?logo=nuget&label=G4.Uia.Xpath)](https://www.nuget.org/packages/G4.Uia.Xpath)
+[![G4.Sap.Xpath version](https://img.shields.io/nuget/v/G4.Sap.Xpath?logo=nuget&label=G4.Sap.Xpath)](https://www.nuget.org/packages/G4.Sap.Xpath)
 [![Build status](https://img.shields.io/github/actions/workflow/status/g4-api/g4-xpath/release-pipeline.yml?branch=main&logo=github&label=build)](https://github.com/g4-api/g4-xpath/actions/workflows/release-pipeline.yml)
 [![License](https://img.shields.io/github/license/g4-api/g4-xpath?label=license)](LICENSE)
 
-Search live Windows UI Automation (UIA) trees with XPath 3.1. The .NET 10 library adds XPath methods directly to `IUIAutomation` and `IUIAutomationElement` through C# extensions. The console supports interactive queries and execution diagnostics.
+Search live user interfaces with XPath 3.1. The .NET 10 packages have one release version and share one engine.
+
+| Package | Use |
+| --- | --- |
+| [G4.Uia.Xpath](https://www.nuget.org/packages/G4.Uia.Xpath) | Windows applications through UI Automation (UIA) |
+| [G4.Sap.Xpath](https://www.nuget.org/packages/G4.Sap.Xpath) | SAP GUI for Windows through SAP GUI Scripting |
+| [G4.Xpath.Core](https://www.nuget.org/packages/G4.Xpath.Core) | The shared engine, installed with both |
+
+For SAP GUI, follow the [SAP guide](docs/sap-guide.md). The rest of this page covers UI Automation.
+
+The UI Automation library adds XPath methods directly to `IUIAutomation` and `IUIAutomationElement` through C# extensions. The console supports interactive queries and execution diagnostics.
 
 **New to G4.Uia.Xpath?** Follow the [six-module learning path](docs/learning-path/README.md) to find the right **Save** button in a two-row Windows form, run a C# example and compare query strategies. Each step includes a screenshot and an expected result.
 
@@ -98,6 +109,7 @@ UIA does not expose the creating client on a native element. For a window obtain
 | Planning and resource limits | [Architecture](docs/architecture.md) |
 | Expressions and results | [XPath reference](docs/xpath-reference.md) |
 | Pattern properties such as `@Legacy.Name` | [Property aliases](docs/property-aliases.md) |
+| SAP GUI adapter, attributes and scope | [SAP guide](docs/sap-guide.md) |
 | Tree views and aliases | [Compatibility](docs/compatibility.md) |
 | Integration, upgrades and licenses | [Migration](docs/migration.md) |
 | Timings and correctness | [Performance](docs/performance.md) |
