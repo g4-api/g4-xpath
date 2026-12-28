@@ -1,4 +1,4 @@
-# Uia.Xpath — From a Windows control to a tested locator
+# G4.Uia.Xpath — From a Windows control to a tested locator
 
 Welcome! 👋
 
@@ -22,8 +22,8 @@ This path is for Windows testers and .NET developers. You’ll need basic PowerS
 ## Prerequisites
 
 - An interactive Windows desktop with PowerShell, the .NET 10 SDK and the .NET 10 Windows Desktop runtime.
-- A local copy of [the solution](../../Uia.Xpath.slnx) and access to its NuGet dependencies on the first restore.
-- One PowerShell session for the whole path. Start in the folder containing `Uia.Xpath.slnx`.
+- A local copy of [the solution](../../g4-xpath.slnx) and access to its NuGet dependencies on the first restore.
+- One PowerShell session for the whole path. Start in the folder containing `g4-xpath.slnx`.
 
 > **💡 Tip:** The exercises use the included Windows Forms test application. You can leave your own applications alone. If you reopen PowerShell, [restore the session variables](troubleshooting.md#powershell-cannot-find-the-console).
 

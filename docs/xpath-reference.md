@@ -39,7 +39,7 @@ See the [pattern property reference](property-aliases.md) for all canonical name
 
 ## Result contract
 
-Import `Uia.Xpath` to enable these methods on `IUIAutomation` (including `CUIAutomation8`) and `IUIAutomationElement`.
+Import `G4.Uia.Xpath` to enable these methods on `IUIAutomation` (including `CUIAutomation8`) and `IUIAutomationElement`.
 
 | Extension | Result |
 | --- | --- |
@@ -52,7 +52,7 @@ Each method also accepts a resolver immediately after the XPath, as in `row.TryF
 
 ### Original API
 
-Both `XPathResolver` and `XPathElement` implement `IXPathSearchContext`.
+Both `XPathResolver` and `XPathElement` implement `IXPathSearchContext<XPathElement>` from the `G4.Xpath.Core` namespace.
 
 | Call | Result |
 | --- | --- |

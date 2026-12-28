@@ -14,14 +14,14 @@ In this module, you will:
 
 ## Step 1: Check the search boundary
 
-Your UI Automation client starts at the desktop. The `Uia.Xpath` namespace adds search methods to the client and each native element. Find the fixture window, then call `window.FindByXpath("//Group")`. That first group becomes your **context**. The window stays the **document root** for absolute paths and ancestor searches.
+Your UI Automation client starts at the desktop. The `G4.Uia.Xpath` namespace adds search methods to the client and each native element. Find the fixture window, then call `window.FindByXpath("//Group")`. That first group becomes your **context**. The window stays the **document root** for absolute paths and ancestor searches.
 
 To leave that window, use `group.FindByXpath("/Desktop")`. You can append a path such as `/Desktop/Window[@Name='XPath fixture']`. This works in both modes and leaves the group unchanged.
 
-Open [ResolveContextTest in LiveTests.cs](../../tests/Uia.Xpath.IntegrationTests/LiveTests.cs) in your editor. Run just that test in PowerShell.
+Open [ResolveContextTest in LiveTests.cs](../../tests/G4.Uia.Xpath.IntegrationTests/LiveTests.cs) in your editor. Run just that test in PowerShell.
 
 ```powershell
-$tests = 'tests/Uia.Xpath.IntegrationTests'
+$tests = 'tests/G4.Uia.Xpath.IntegrationTests'
 dotnet test $tests -c Release --no-build --filter 'FullyQualifiedName~ResolveContextTest'
 ```
 
@@ -78,7 +78,7 @@ Create **Guide.csproj** with the following PowerShell block. Run it from the sol
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="$PWD\src\Uia.Xpath\Uia.Xpath.csproj" />
+    <ProjectReference Include="$PWD\src\G4.Uia.Xpath\G4.Uia.Xpath.csproj" />
     <Reference Include="Interop.UIAutomationClient" HintPath="$PWD\lib\Interop.UIAutomationClient.dll" />
   </ItemGroup>
 </Project>
@@ -90,7 +90,8 @@ notepad.exe $programFile
 Paste this entire example into **Program.cs**. Save with **Ctrl+S** and return to PowerShell. The first half compares the modes. The second uses the same compiled query with two different inputs.
 
 ```csharp
-using Uia.Xpath;
+using G4.Uia.Xpath;
+using G4.Xpath.Core;
 
 using UIAutomationClient;
 

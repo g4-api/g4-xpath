@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- Assembly -->
+		<AssemblyName>G4.Xpath.Core</AssemblyName>
+		<AssemblyVersion>10.0.0.0</AssemblyVersion>
+		<FileVersion>10.0.0.0</FileVersion>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+		<!-- Package -->
+		<IsPackable>true</IsPackable>
+		<PackageId>G4.Xpath.Core</PackageId>
+		<Title>G4.Xpath.Core</Title>
+		<Authors>G4™ API Community</Authors>
+		<Description>Shared XPath 3.1 engine of the G4 XPath libraries. Provides expression evaluation, plan reuse, options and errors for G4.Uia.Xpath and G4.Sap.Xpath.</Description>
+		<PackageTags>XPath;XPath31;Automation;Testing;RPA;G4</PackageTags>
+		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+		<PublishRepositoryUrl>false</PublishRepositoryUrl>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Update="README.md" Pack="true" PackagePath="/" />
+		<None Include="../../LICENSE" Pack="true" PackagePath="licenses/" />
+		<None Include="../../docs/SaxonCS-HE-LICENSE.txt" Pack="true" PackagePath="licenses/" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="SaxonCS-HE" Version="13.1.0" />
+		<InternalsVisibleTo Include="G4.Sap.Xpath" />
+		<InternalsVisibleTo Include="G4.Sap.Xpath.UnitTests" />
+		<InternalsVisibleTo Include="G4.Uia.Xpath" />
+		<InternalsVisibleTo Include="G4.Uia.Xpath.CompatibilityTests" />
+		<InternalsVisibleTo Include="G4.Uia.Xpath.UnitTests" />
+		<InternalsVisibleTo Include="G4.Xpath.Core.UnitTests" />
+	</ItemGroup>
+</Project>

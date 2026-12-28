@@ -52,7 +52,7 @@ A parent step such as `//Button[@Name='Save']/..` can miss that limit in a large
 3. Run the benchmark from the solution directory.
 
 ```powershell
-dotnet run -c Release --project benchmarks/Uia.Xpath.Benchmarks
+dotnet run -c Release --project benchmarks/G4.Uia.Xpath.Benchmarks
 ```
 
 The fixture processes close automatically. The harness leaves existing application windows open. Calculator may appear under ApplicationFrameHost on Windows.

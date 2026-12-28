@@ -1,8 +1,10 @@
 # Execution architecture
 
+`G4.Xpath.Core` compiles and evaluates expressions, blocks functions that read resources and caches plans. `G4.Uia.Xpath` and `G4.Sap.Xpath` add the planning and the tree access for their technology. This page describes `G4.Uia.Xpath`. The [SAP guide](sap-guide.md) describes the SAP strategies.
+
 ## Search contexts
 
-The public extensions live in `Uia.Xpath` so one import enables XPath on both UIA interfaces. Each `XPathResolver` holds a client reference, a lazy desktop context and a bounded plan cache. The host owns an injected client. The resolver makes that client's first call alone, because Windows can crash when several threads make it together. Both the native API and the original `XPathElement` API use the same internal `ElementContext` to apply the [scope rules](compatibility.md).
+The public extensions live in `G4.Uia.Xpath` so one import enables XPath on both UIA interfaces. Each `XPathResolver` holds a client reference, a lazy desktop context and a bounded plan cache. The host owns an injected client. The resolver makes that client's first call alone, because Windows can crash when several threads make it together. Both the native API and the original `XPathElement` API use the same internal `ElementContext` to apply the [scope rules](compatibility.md).
 
 `ResolverRegistry` uses two `ConditionalWeakTable` instances. One maps an automation client to its default resolver. The other maps a managed element reference to its context. Neither table keeps an otherwise unreachable key alive. A new managed proxy for the same Windows control can have a different association. UIA runtime IDs never act as registry keys.
 
