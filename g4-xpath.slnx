@@ -10,11 +10,13 @@
   <Folder Name="/src/">
     <Project Path="src/G4.Xpath.Uia.Console/G4.Xpath.Uia.Console.csproj" />
     <Project Path="src/G4.Xpath.Sap/G4.Xpath.Sap.csproj" />
+    <Project Path="src/G4.Xpath.Swing/G4.Xpath.Swing.csproj" />
     <Project Path="src/G4.Xpath.Uia/G4.Xpath.Uia.csproj" />
     <Project Path="src/G4.Xpath.Core/G4.Xpath.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/G4.Xpath.Sap.UnitTests/G4.Xpath.Sap.UnitTests.csproj" />
+    <Project Path="tests/G4.Xpath.Swing.UnitTests/G4.Xpath.Swing.UnitTests.csproj" />
     <Project Path="tests/G4.Xpath.Uia.CompatibilityTests/G4.Xpath.Uia.CompatibilityTests.csproj" />
     <Project Path="tests/G4.Xpath.Uia.IntegrationTests/G4.Xpath.Uia.IntegrationTests.csproj" />
     <Project Path="tests/G4.Xpath.Uia.TestApplication/G4.Xpath.Uia.TestApplication.csproj" />
