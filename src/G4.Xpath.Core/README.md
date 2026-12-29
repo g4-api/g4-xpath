@@ -6,8 +6,8 @@ You do not need to install it. Install the library for your application, and NuG
 
 | Application | Package |
 | --- | --- |
-| Windows applications through UI Automation | [G4.Uia.Xpath](https://www.nuget.org/packages/G4.Uia.Xpath) |
-| SAP GUI for Windows | [G4.Sap.Xpath](https://www.nuget.org/packages/G4.Sap.Xpath) |
+| Windows applications through UI Automation | [G4.Xpath.Uia](https://www.nuget.org/packages/G4.Xpath.Uia) |
+| SAP GUI for Windows | [G4.Xpath.Sap](https://www.nuget.org/packages/G4.Xpath.Sap) |
 
 ## Shared types
 

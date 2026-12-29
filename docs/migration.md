@@ -2,7 +2,7 @@
 
 ## Extend an existing UIA client
 
-Import `G4.Uia.Xpath` alongside `UIAutomationClient`. If you already have a window handle, attach your client’s settings to its native element once.
+Import `G4.Xpath.Uia` alongside `UIAutomationClient`. If you already have a window handle, attach your client’s settings to its native element once.
 
 ```csharp
 var automation = new CUIAutomation8();
@@ -37,14 +37,16 @@ Keep UIA work on a client thread separate from the target UI thread. Reuse the c
 
 ## Move from Uia.Xpath
 
-The package `Uia.Xpath` continues as `G4.Uia.Xpath`. The search methods and their results are the same. The package ID, the assembly and the namespaces have new names.
+The package `Uia.Xpath` continues as `G4.Xpath.Uia`. The search methods and their results are the same. The package ID, the assembly and the namespaces have new names.
 
-1. Replace the reference with `dotnet remove package Uia.Xpath` and `dotnet add package G4.Uia.Xpath`.
-2. Change `using Uia.Xpath;` to `using G4.Uia.Xpath;`.
+1. Replace the reference with `dotnet remove package Uia.Xpath` and `dotnet add package G4.Xpath.Uia`.
+2. Change `using Uia.Xpath;` to `using G4.Xpath.Uia;`.
 3. Add `using G4.Xpath.Core;` where the code uses a type from the next table.
 4. Rebuild every assembly that uses the library. An assembly built against `Uia.Xpath` does not load the new one.
 
-These types moved to the shared package `G4.Xpath.Core`, which NuGet installs with `G4.Uia.Xpath`.
+Version `2026.12.29.12` was published under the names `G4.Uia.Xpath` and `G4.Sap.Xpath`. Use `G4.Xpath.Uia` and `G4.Xpath.Sap` instead; only the names differ.
+
+These types moved to the shared package `G4.Xpath.Core`, which NuGet installs with `G4.Xpath.Uia`.
 
 | Before | After |
 | --- | --- |
@@ -67,7 +69,7 @@ No public signature was removed or changed. Check these behavior changes:
 
 ## Adopt the resolver
 
-1. Run `dotnet add package G4.Uia.Xpath` in your Windows project. For source builds, reference the [library project](../src/G4.Uia.Xpath/G4.Uia.Xpath.csproj) and the bundled UIAutomationClient interop assembly.
+1. Run `dotnet add package G4.Xpath.Uia` in your Windows project. For source builds, reference the [library project](../src/G4.Xpath.Uia/G4.Xpath.Uia.csproj) and the bundled UIAutomationClient interop assembly.
 2. Use the automatic default or call `automation.NewResolver(options)` for custom settings.
 3. Call `automation.AttachResolver(nativeWindow)` for a session window. Use `XPathQuery` when a call needs variables, namespaces, a different view or cancellation.
 4. Dispatch OCR and coordinate locators separately.
@@ -79,7 +81,7 @@ The production projects have no reference to the server's domain or session asse
 
 ## Distribution
 
-The bundled [interop assembly](../lib/Interop.UIAutomationClient.dll) matches the server's Windows UIAutomationClient COM wrapper. Its SHA-256 is `08BCF1A10434EEF95846B1D6811E54EB14946A6856521B8BDED84AA7D229079E`. The server and G4.Uia.Xpath share the [Apache 2.0 license](../LICENSE).
+The bundled [interop assembly](../lib/Interop.UIAutomationClient.dll) matches the server's Windows UIAutomationClient COM wrapper. Its SHA-256 is `08BCF1A10434EEF95846B1D6811E54EB14946A6856521B8BDED84AA7D229079E`. The server and G4.Xpath.Uia share the [Apache 2.0 license](../LICENSE).
 
 The library uses [SaxonCS-HE 13.1.0](https://www.nuget.org/packages/SaxonCS-HE/13.1.0) for XPath 3.1 compilation, typing and evaluation. The built-in .NET XPath engine covers XPath 1.0. Saxon supplies sequences, maps, arrays and higher-order functions without a separate Java runtime.
 

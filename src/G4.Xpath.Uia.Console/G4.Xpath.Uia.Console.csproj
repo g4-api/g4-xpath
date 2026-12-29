@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- Assembly -->
+		<AssemblyName>G4.Xpath.Uia.Console</AssemblyName>
+		<OutputType>Exe</OutputType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../../src/G4.Xpath.Uia/G4.Xpath.Uia.csproj" />
+	</ItemGroup>
+</Project>

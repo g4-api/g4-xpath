@@ -6,10 +6,10 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <!-- Only the UI Automation projects need Windows and the COM interop assembly. -->
-  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('G4.Uia.'))">
+  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('G4.Xpath.Uia'))">
     <TargetFramework>net10.0-windows</TargetFramework>
   </PropertyGroup>
-  <ItemGroup Condition="$(MSBuildProjectName.StartsWith('G4.Uia.'))">
+  <ItemGroup Condition="$(MSBuildProjectName.StartsWith('G4.Xpath.Uia'))">
     <Reference Include="Interop.UIAutomationClient" HintPath="$(MSBuildThisFileDirectory)lib\Interop.UIAutomationClient.dll" />
   </ItemGroup>
 </Project>

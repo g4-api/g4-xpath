@@ -39,7 +39,7 @@ Remove `--explain` to run a query. Add `--full` to disable planner shortcuts. Co
 Two results labeled **Save** can represent different buttons. The integration test compares ordered runtime IDs, the identifiers Windows gives to live elements. It also checks the expected count and strategy. That prevents two unexpectedly empty results from passing.
 
 ```powershell
-$tests = 'tests/G4.Uia.Xpath.IntegrationTests'
+$tests = 'tests/G4.Xpath.Uia.IntegrationTests'
 dotnet test $tests -c Release --no-build --filter 'FullyQualifiedName~CompareStrategiesTest'
 ```
 
@@ -74,7 +74,7 @@ The median is the middle of the warm timings. In this run, Full took about 294 m
 The benchmark opens two controlled windows in turn. It also reads available Notepad and Calculator windows. Close any sensitive documents before running it, or use the saved file from Step 3. The original driver rows require its optional prebuilt binary.
 
 ```powershell
-$project = 'benchmarks/G4.Uia.Xpath.Benchmarks'
+$project = 'benchmarks/G4.Xpath.Uia.Benchmarks'
 $measurements = dotnet run --project $project -c Release --no-build | ConvertFrom-Csv
 $measurements | Group-Object target | Format-Table Name, Count
 $measurements | Where-Object { $_.engine -notlike 'Driver*' -and $_.correct -ne 'True' }

@@ -1,4 +1,4 @@
-# G4.Uia.Xpath — From a Windows control to a tested locator
+# G4.Xpath.Uia — From a Windows control to a tested locator
 
 Welcome! 👋
 
