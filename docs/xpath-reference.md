@@ -39,7 +39,7 @@ See the [pattern property reference](property-aliases.md) for all canonical name
 
 ## Result contract
 
-Import `G4.Uia.Xpath` to enable these methods on `IUIAutomation` (including `CUIAutomation8`) and `IUIAutomationElement`.
+Import `G4.Xpath.Uia` to enable these methods on `IUIAutomation` (including `CUIAutomation8`) and `IUIAutomationElement`.
 
 | Extension | Result |
 | --- | --- |

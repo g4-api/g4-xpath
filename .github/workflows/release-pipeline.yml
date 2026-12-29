@@ -58,10 +58,10 @@ jobs:
         run: |
           $suites = @(
             'G4.Xpath.Core.UnitTests'
-            'G4.Sap.Xpath.UnitTests'
-            'G4.Uia.Xpath.UnitTests'
-            'G4.Uia.Xpath.CompatibilityTests'
-            'G4.Uia.Xpath.IntegrationTests'
+            'G4.Xpath.Sap.UnitTests'
+            'G4.Xpath.Uia.UnitTests'
+            'G4.Xpath.Uia.CompatibilityTests'
+            'G4.Xpath.Uia.IntegrationTests'
           )
           foreach ($suite in $suites) {
             $report = Get-ChildItem "tests/$suite/TestResults/*.trx" | Select-Object -First 1
@@ -91,8 +91,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $project = Join-Path $consumer 'Consumer.csproj'
           (Get-Content $project -Raw).Replace('net10.0', 'net10.0-windows') | Set-Content $project
-          Copy-Item src/G4.Uia.Xpath.Console/Program.cs $consumer -Force
-          dotnet add $project package G4.Uia.Xpath --version $env:BUILD_VERSION --no-restore
+          Copy-Item src/G4.Xpath.Uia.Console/Program.cs $consumer -Force
+          dotnet add $project package G4.Xpath.Uia --version $env:BUILD_VERSION --no-restore
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet build $project -c Release "-p:RestoreAdditionalProjectSources=$PWD/artifacts"
 
@@ -103,10 +103,10 @@ jobs:
           dotnet new console --framework net10.0 --no-restore --output $consumer
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $project = Join-Path $consumer 'SapConsumer.csproj'
-          Copy-Item tests/G4.Sap.Xpath.UnitTests/FakeSapElement.cs $consumer
+          Copy-Item tests/G4.Xpath.Sap.UnitTests/FakeSapElement.cs $consumer
           @'
-          using G4.Sap.Xpath;
-          using G4.Sap.Xpath.UnitTests;
+          using G4.Xpath.Sap;
+          using G4.Xpath.Sap.UnitTests;
 
           // Run one locator through the packed engine. The fixture has two matching buttons.
           var session = new XPathResolver().GetSession(FakeSapElement.NewSession());
@@ -115,7 +115,7 @@ jobs:
 
           return count == 2 ? 0 : 1;
           '@ | Set-Content (Join-Path $consumer 'Program.cs')
-          dotnet add $project package G4.Sap.Xpath --version $env:BUILD_VERSION --no-restore
+          dotnet add $project package G4.Xpath.Sap --version $env:BUILD_VERSION --no-restore
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet build $project -c Release "-p:RestoreAdditionalProjectSources=$PWD/artifacts"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -166,7 +166,7 @@ jobs:
             throw 'NuGet returned no API key. Check the trusted publishing policy of this repository on nuget.org.'
           }
           # Publish the core first, because both libraries depend on it.
-          foreach ($package in 'G4.Xpath.Core', 'G4.Uia.Xpath', 'G4.Sap.Xpath') {
+          foreach ($package in 'G4.Xpath.Core', 'G4.Xpath.Uia', 'G4.Xpath.Sap') {
             dotnet nuget push "artifacts/$package.$env:BUILD_VERSION.nupkg" --source $env:NUGET_SOURCE --api-key $env:NUGET_API_KEY --skip-duplicate
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }

@@ -33,10 +33,10 @@ The build restores packages, compiles the library and creates the programs used 
 A fixture is a controlled example with known data. Start one copy of the fixture and keep its process handle in `$fixture` so you can close that exact window later.
 
 ```powershell
-$app = '.\tests\G4.Uia.Xpath.TestApplication\bin\Release\net10.0-windows\G4.Uia.Xpath.TestApplication.exe'
+$app = '.\tests\G4.Xpath.Uia.TestApplication\bin\Release\net10.0-windows\G4.Xpath.Uia.TestApplication.exe'
 $fixture = Start-Process -FilePath $app -PassThru
-$cli = '.\src\G4.Uia.Xpath.Console\bin\Release\net10.0-windows\G4.Uia.Xpath.Console.exe'
-$target = 'G4.Uia.Xpath.TestApplication'
+$cli = '.\src\G4.Xpath.Uia.Console\bin\Release\net10.0-windows\G4.Xpath.Uia.Console.exe'
+$target = 'G4.Xpath.Uia.TestApplication'
 $query = @('--process', $target, '--evaluate', '--xpath')
 ```
 
