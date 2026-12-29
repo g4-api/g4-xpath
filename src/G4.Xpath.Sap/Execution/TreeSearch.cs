@@ -34,6 +34,7 @@ internal static class TreeSearch
         {
             var current = NewMatch(reader, reader.NewNode(element, path: [0]));
 
+            // One match without a copied tree needs no evaluation.
             return new TreeSnapshot
             {
                 Matches = plan.IsAbsolute
@@ -249,6 +250,7 @@ internal static class TreeSearch
         // The type was read with the visit, so only the identifier needs a call.
         var id = reader.GetAttribute(node, attribute: "id");
 
+        // The match keeps both values, so reading them later needs no SAP GUI call.
         return new TreeSnapshot.Match(node.Element, id, node.Type);
     }
 

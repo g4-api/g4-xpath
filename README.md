@@ -19,7 +19,7 @@ For SAP GUI, follow the [SAP guide](docs/sap-guide.md). For Java Swing, follow t
 
 The UI Automation library adds XPath methods directly to `IUIAutomation` and `IUIAutomationElement` through C# extensions. The console supports interactive queries and execution diagnostics.
 
-**New to G4.Xpath.Uia?** Follow the [six-module learning path](docs/learning-path/README.md) to find the right **Save** button in a two-row Windows form, run a C# example and compare query strategies. Each step includes a screenshot and an expected result.
+**New to G4 XPath?** Follow the [seven-module learning path](docs/learning-path/README.md) to find the right **Save** button in a two-row Windows form, run a C# example, compare query strategies and search a SAP GUI tree. Each step includes a screenshot and an expected result.
 
 ## Highlights
 

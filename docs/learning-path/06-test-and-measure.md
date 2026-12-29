@@ -97,7 +97,7 @@ $fixture.Dispose()
 
 🎉 You’ve located a control by its surroundings, verified its identity and compared the cost of answering the same query in different ways.
 
-![A fresh benchmark reports both fixture sizes and Notepad. The subsequent mismatch filter returns no rows.](images/06-run.png)
+![A fresh benchmark reports PASS for each desktop path and row counts for both fixture sizes, both desktop sets and Notepad. The mismatch filter returns no rows.](images/06-run.png)
 
 ---
 
@@ -110,4 +110,4 @@ $fixture.Dispose()
 
 ---
 
-**Next up** 👉 [Troubleshooting](troubleshooting.md) · [Try the live case library](../live-cases.md).
+**Next up** 👉 [Module 7: Search a SAP GUI tree](07-search-sap.md).
