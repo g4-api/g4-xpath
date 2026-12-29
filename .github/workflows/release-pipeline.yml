@@ -136,6 +136,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      id-token: write
     env:
       BUILD_VERSION: ${{ needs.BuildAndTest.outputs.version }}
     steps:
@@ -148,14 +149,21 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      # Trusted publishing: nuget.org exchanges the identity of this workflow for a short-lived API key.
+      - name: Log in to NuGet
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_PUBLIC_USER || 'gravity.customer-services' }}
+
       - name: Publish to NuGet
         shell: pwsh
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_PUBLIC_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
           NUGET_SOURCE: ${{ vars.NUGET_PUBLIC_SOURCE || 'https://api.nuget.org/v3/index.json' }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) {
-            throw 'Configure the NUGET_PUBLIC_KEY Actions secret for this repository.'
+            throw 'NuGet returned no API key. Check the trusted publishing policy of this repository on nuget.org.'
           }
           # Publish the core first, because both libraries depend on it.
           foreach ($package in 'G4.Xpath.Core', 'G4.Uia.Xpath', 'G4.Sap.Xpath') {
