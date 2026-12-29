@@ -1,10 +1,12 @@
-# G4.Xpath.Uia — From a Windows control to a tested locator
+# G4 XPath — From a Windows control to a tested locator
 
 Welcome! 👋
 
 Imagine a form with two **Save** buttons. Your automation needs the one beside **Value 1**, even if someone rearranges the rows. You’ll start by inspecting both buttons, then build a locator that uses the surrounding controls to find the right one. Finally, you’ll verify the result from C# and measure the cost of the search.
 
-Plan for about **45 minutes** the first time through.
+The last module applies the same XPath to SAP GUI. It uses a practice tree in memory, so you don’t need SAP.
+
+Plan for about **55 minutes** the first time through.
 
 ---
 
@@ -18,6 +20,7 @@ This path is for Windows testers and .NET developers. You’ll need basic PowerS
 - Write XPath expressions that select controls, read properties and calculate values.
 - Check the difference between the driver’s compatibility mode and strict XPath.
 - Compare live results before choosing a faster search strategy.
+- Search a SAP GUI tree with `G4.Xpath.Sap`.
 
 ## Prerequisites
 
@@ -39,8 +42,9 @@ This path is for Windows testers and .NET developers. You’ll need basic PowerS
 | 4 | [Compose XPath 3.1 expressions](04-compose-expressions.md) | Filter groups and transform their values. | 8 min |
 | 5 | [Use the C# API and driver modes](05-use-the-api.md) | Bind variables and control the search boundary. | 10 min |
 | 6 | [Test, diagnose and benchmark](06-test-and-measure.md) | Verify identity and compare query strategies. | 8 min |
+| 7 | [Search a SAP GUI tree](07-search-sap.md) | Find SAP controls without a SAP system. | 10 min |
 
-**Stuck along the way?** See [Troubleshooting](troubleshooting.md). For more examples, explore [105 live XPath cases](../live-cases.md).
+**Stuck along the way?** See [Troubleshooting](troubleshooting.md). For more examples, explore [105 live XPath cases](../live-cases.md). For Java Swing, follow the [Swing guide](../swing-guide.md).
 
 ---
 

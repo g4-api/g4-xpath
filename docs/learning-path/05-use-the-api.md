@@ -90,8 +90,8 @@ notepad.exe $programFile
 Paste this entire example into **Program.cs**. Save with **Ctrl+S** and return to PowerShell. The first half compares the modes. The second uses the same compiled query with two different inputs.
 
 ```csharp
-using G4.Xpath.Uia;
 using G4.Xpath.Core;
+using G4.Xpath.Uia;
 
 using UIAutomationClient;
 

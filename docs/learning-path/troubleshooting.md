@@ -121,6 +121,20 @@ See [Module 5](05-use-the-api.md) and the [binding reference](../xpath-reference
 
 See [Module 6](06-test-and-measure.md).
 
+## The SAP practice program does not build or stops with an error
+
+**Symptom:** The build cannot find `FakeSapElement.cs`, or the program reports `NoSuchElementException` or `InvalidSelectorException`.
+
+**Cause:** The project file stores the folder where you created it. The second argument must match an element, because the search starts there.
+
+**Fix:**
+
+1. Run `Test-Path .\g4-xpath.slnx`. If it returns False, change to the solution directory and create **Guide.csproj** again.
+2. Run the second argument alone as the expression. Continue when it returns an element.
+3. Write SAP type names exactly, such as `GuiButton`. XPath compares upper and lower case.
+
+See [Module 7](07-search-sap.md) and the [SAP guide](../sap-guide.md#where-a-path-starts).
+
 ## A search takes too long or a function is blocked
 
 **Symptom:** A query exceeds a traversal limit, or a function such as `doc()` raises an access error.
