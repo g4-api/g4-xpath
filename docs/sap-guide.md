@@ -2,6 +2,8 @@
 
 `G4.Xpath.Sap` finds SAP GUI for Windows objects with XPath 3.1. It reads SAP GUI through `ISapElement`, a small interface that your program implements. The package targets `net10.0`.
 
+To try it without a SAP system, follow [Module 7 of the learning path](learning-path/07-search-sap.md).
+
 ## Install
 
 ```powershell

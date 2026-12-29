@@ -75,6 +75,7 @@ internal sealed class PlanCache<TPlan> where TPlan : class
             _keys.Enqueue(key);
             _plans.Add(key, plan);
 
+            // The caller runs the plan outside the lock, so other searches do not wait for it.
             return plan;
         }
     }

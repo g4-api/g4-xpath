@@ -125,6 +125,7 @@ internal sealed class FakeSapElement(string id, string type) : ISapElement
     {
         AssertAvailable();
 
+        // The application has no parent, as in SAP GUI.
         return Parent;
     }
 

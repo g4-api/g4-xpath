@@ -319,6 +319,7 @@ internal sealed class QuerySource
             .. _tokens.Skip(length)
         ];
 
+        // A new source keeps this one unchanged for the full plan.
         return new QuerySource(tokens);
     }
 

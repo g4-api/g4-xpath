@@ -47,6 +47,7 @@ internal sealed class TreeReader(TreeReader.ReaderOptions options)
         {
             _report.PropertyReads++;
 
+            // An empty value stands for an object without an identifier.
             return node.Element.Id ?? string.Empty;
         }
 
@@ -100,6 +101,7 @@ internal sealed class TreeReader(TreeReader.ReaderOptions options)
                 index
             ];
 
+            // The path gives the child its place in document order.
             return NewNode(child, path);
         }
     }
