@@ -59,6 +59,7 @@ jobs:
           $suites = @(
             'G4.Xpath.Core.UnitTests'
             'G4.Xpath.Sap.UnitTests'
+            'G4.Xpath.Swing.UnitTests'
             'G4.Xpath.Uia.UnitTests'
             'G4.Xpath.Uia.CompatibilityTests'
             'G4.Xpath.Uia.IntegrationTests'
@@ -121,6 +122,31 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet run --project $project -c Release --no-build
 
+      - name: Verify the Swing package from a standalone project
+        shell: pwsh
+        run: |
+          $consumer = Join-Path $env:RUNNER_TEMP 'SwingConsumer'
+          dotnet new console --framework net10.0 --no-restore --output $consumer
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $project = Join-Path $consumer 'SwingConsumer.csproj'
+          Copy-Item tests/G4.Xpath.Swing.UnitTests/FakeSwingElement.cs $consumer
+          @'
+          using G4.Xpath.Swing;
+          using G4.Xpath.Swing.UnitTests;
+
+          // Run one locator through the packed engine. The fixture has two matching buttons.
+          var locator = new XPathResolver().GetLocator("//JButton[matches(@text, '^Save')]", XPathScopes.Document);
+          var count = locator.FindElements(FakeSwingElement.NewWindows()).Count;
+          Console.WriteLine($"Matches: {count}");
+
+          return count == 2 ? 0 : 1;
+          '@ | Set-Content (Join-Path $consumer 'Program.cs')
+          dotnet add $project package G4.Xpath.Swing --version $env:BUILD_VERSION --no-restore
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet build $project -c Release "-p:RestoreAdditionalProjectSources=$PWD/artifacts"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet run --project $project -c Release --no-build
+
       - name: Save the NuGet packages
         uses: actions/upload-artifact@v7
         with:
@@ -165,8 +191,8 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) {
             throw 'NuGet returned no API key. Check the trusted publishing policy of this repository on nuget.org.'
           }
-          # Publish the core first, because both libraries depend on it.
-          foreach ($package in 'G4.Xpath.Core', 'G4.Xpath.Uia', 'G4.Xpath.Sap') {
+          # Publish the core first, because the other libraries depend on it.
+          foreach ($package in 'G4.Xpath.Core', 'G4.Xpath.Uia', 'G4.Xpath.Sap', 'G4.Xpath.Swing') {
             dotnet nuget push "artifacts/$package.$env:BUILD_VERSION.nupkg" --source $env:NUGET_SOURCE --api-key $env:NUGET_API_KEY --skip-duplicate
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }

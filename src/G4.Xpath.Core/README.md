@@ -1,6 +1,6 @@
 # G4.Xpath.Core
 
-This package is the shared engine of the G4 XPath libraries. It evaluates XPath 3.1 with SaxonCS-HE and has no reference to UI Automation or SAP GUI.
+This package is the shared engine of the G4 XPath libraries. It evaluates XPath 3.1 with SaxonCS-HE and has no reference to UI Automation, SAP GUI or Java.
 
 You do not need to install it. Install the library for your application, and NuGet adds this package.
 
@@ -8,6 +8,7 @@ You do not need to install it. Install the library for your application, and NuG
 | --- | --- |
 | Windows applications through UI Automation | [G4.Xpath.Uia](https://www.nuget.org/packages/G4.Xpath.Uia) |
 | SAP GUI for Windows | [G4.Xpath.Sap](https://www.nuget.org/packages/G4.Xpath.Sap) |
+| Java Swing applications | [G4.Xpath.Swing](https://www.nuget.org/packages/G4.Xpath.Swing) |
 
 ## Shared types
 

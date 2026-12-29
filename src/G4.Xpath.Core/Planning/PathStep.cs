@@ -1,4 +1,4 @@
-namespace G4.Xpath.Sap.Planning;
+namespace G4.Xpath.Core.Planning;
 
 /// <summary>
 /// Describes one step of a path that can run directly on the live tree.

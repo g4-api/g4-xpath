@@ -2,6 +2,7 @@
 
 [![G4.Xpath.Uia version](https://img.shields.io/nuget/v/G4.Xpath.Uia?logo=nuget&label=G4.Xpath.Uia)](https://www.nuget.org/packages/G4.Xpath.Uia)
 [![G4.Xpath.Sap version](https://img.shields.io/nuget/v/G4.Xpath.Sap?logo=nuget&label=G4.Xpath.Sap)](https://www.nuget.org/packages/G4.Xpath.Sap)
+[![G4.Xpath.Swing version](https://img.shields.io/nuget/v/G4.Xpath.Swing?logo=nuget&label=G4.Xpath.Swing)](https://www.nuget.org/packages/G4.Xpath.Swing)
 [![Build status](https://img.shields.io/github/actions/workflow/status/g4-api/g4-xpath/release-pipeline.yml?branch=main&logo=github&label=build)](https://github.com/g4-api/g4-xpath/actions/workflows/release-pipeline.yml)
 [![License](https://img.shields.io/github/license/g4-api/g4-xpath?label=license)](LICENSE)
 
@@ -11,9 +12,10 @@ Search live user interfaces with XPath 3.1. The .NET 10 packages have one releas
 | --- | --- |
 | [G4.Xpath.Uia](https://www.nuget.org/packages/G4.Xpath.Uia) | Windows applications through UI Automation (UIA) |
 | [G4.Xpath.Sap](https://www.nuget.org/packages/G4.Xpath.Sap) | SAP GUI for Windows through SAP GUI Scripting |
-| [G4.Xpath.Core](https://www.nuget.org/packages/G4.Xpath.Core) | The shared engine, installed with both |
+| [G4.Xpath.Swing](https://www.nuget.org/packages/G4.Xpath.Swing) | Java Swing applications through a copied control tree |
+| [G4.Xpath.Core](https://www.nuget.org/packages/G4.Xpath.Core) | The shared engine, installed with each of them |
 
-For SAP GUI, follow the [SAP guide](docs/sap-guide.md). The rest of this page covers UI Automation.
+For SAP GUI, follow the [SAP guide](docs/sap-guide.md). For Java Swing, follow the [Swing guide](docs/swing-guide.md). The rest of this page covers UI Automation.
 
 The UI Automation library adds XPath methods directly to `IUIAutomation` and `IUIAutomationElement` through C# extensions. The console supports interactive queries and execution diagnostics.
 
@@ -110,6 +112,7 @@ UIA does not expose the creating client on a native element. For a window obtain
 | Expressions and results | [XPath reference](docs/xpath-reference.md) |
 | Pattern properties such as `@Legacy.Name` | [Property aliases](docs/property-aliases.md) |
 | SAP GUI adapter, attributes and scope | [SAP guide](docs/sap-guide.md) |
+| Java Swing adapter and scope | [Swing guide](docs/swing-guide.md) |
 | Tree views and aliases | [Compatibility](docs/compatibility.md) |
 | Integration, upgrades and licenses | [Migration](docs/migration.md) |
 | Timings and correctness | [Performance](docs/performance.md) |

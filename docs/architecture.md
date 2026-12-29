@@ -1,6 +1,6 @@
 # Execution architecture
 
-`G4.Xpath.Core` compiles and evaluates expressions, blocks functions that read resources and caches plans. `G4.Xpath.Uia` and `G4.Xpath.Sap` add the planning and the tree access for their technology. This page describes `G4.Xpath.Uia`. The [SAP guide](sap-guide.md) describes the SAP strategies.
+`G4.Xpath.Core` compiles and evaluates expressions, blocks functions that read resources and caches plans. `G4.Xpath.Uia`, `G4.Xpath.Sap` and `G4.Xpath.Swing` add the planning and the tree access for their technology. This page describes `G4.Xpath.Uia`. The [SAP guide](sap-guide.md) describes the SAP strategies, and the [Swing guide](swing-guide.md) describes the search in a copied tree.
 
 ## Search contexts
 

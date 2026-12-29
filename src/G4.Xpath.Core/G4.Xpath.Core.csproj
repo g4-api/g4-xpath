@@ -11,7 +11,7 @@
 		<PackageId>G4.Xpath.Core</PackageId>
 		<Title>G4.Xpath.Core</Title>
 		<Authors>G4™ API Community</Authors>
-		<Description>Shared XPath 3.1 engine of the G4 XPath libraries. Provides expression evaluation, plan reuse, options and errors for G4.Xpath.Uia and G4.Xpath.Sap.</Description>
+		<Description>Shared XPath 3.1 engine of the G4 XPath libraries. Provides expression evaluation, plan reuse, options and errors for G4.Xpath.Uia, G4.Xpath.Sap and G4.Xpath.Swing.</Description>
 		<PackageTags>XPath;XPath31;Automation;Testing;RPA;G4</PackageTags>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
@@ -29,6 +29,7 @@
 		<PackageReference Include="SaxonCS-HE" Version="13.1.0" />
 		<InternalsVisibleTo Include="G4.Xpath.Sap" />
 		<InternalsVisibleTo Include="G4.Xpath.Sap.UnitTests" />
+		<InternalsVisibleTo Include="G4.Xpath.Swing" />
 		<InternalsVisibleTo Include="G4.Xpath.Uia" />
 		<InternalsVisibleTo Include="G4.Xpath.Uia.CompatibilityTests" />
 		<InternalsVisibleTo Include="G4.Xpath.Uia.UnitTests" />

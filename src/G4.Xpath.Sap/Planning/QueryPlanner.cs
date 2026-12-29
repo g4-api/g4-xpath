@@ -132,7 +132,7 @@ internal sealed class QueryPlanner(XPathResolverOptions options)
         var plan = new QueryPlan
         {
             Ancestors = ancestors,
-            Attributes = source.GetAttributes(),
+            Attributes = source.GetAttributes() ?? SapAttributes.Names,
             Expression = source.Text,
             IsAbsolute = !isElement,
             IsSessionRequired = isElement && (isStrictPath || isRelativeParent),
@@ -172,7 +172,7 @@ internal sealed class QueryPlanner(XPathResolverOptions options)
         }
 
         // Anything outside the simple grammar keeps the full plan.
-        var steps = source.ConvertToSteps(out var isAbsolute);
+        var steps = source.ConvertToSteps(SapAttributes.Names, out var isAbsolute);
         if (steps == null)
         {
             return null;
