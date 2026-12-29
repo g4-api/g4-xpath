@@ -1,5 +1,7 @@
 using System.Xml;
 
+using G4.Xpath.Core.Planning;
+
 namespace G4.Xpath.Sap.Planning;
 
 /// <summary>

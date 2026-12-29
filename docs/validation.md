@@ -9,7 +9,8 @@
 | Integration | 245 | All axes on live controls, complex predicates, sequences, security, aliases and provider lifecycle |
 | Core | 33 | Type conversion rules, selector errors, bindings, plan reuse, tokens and blocked functions |
 | SAP | 147 | XPath 1.0 results, relative steps, attribute reads, passwords, limits and evaluation on another thread |
-| Total | 548 | All cases passed in the Release run with zero skips |
+| Swing | 82 | XPath 1.0 results, XPath 3.1 expressions, scope rules, blocked functions and simultaneous searches |
+| Total | 630 | All cases passed in the Release run with zero skips |
 
 The integration suite launches its own Windows Forms provider. It checks repeated controls in separate groups and compares optimized searches with the full evaluator. The [benchmark results](performance.md) add real application comparisons. The suite is a regression sample and does not certify the entire W3C conformance corpus.
 
@@ -42,6 +43,10 @@ The [105 data rows](live-cases.md) pair exact expressions with expected scalar r
 ## SAP coverage
 
 The [SAP tests](../tests/G4.Xpath.Sap.UnitTests/DriverCompatibilityTests.cs) use a session tree in memory. They run 76 locators with and without the direct strategies and compare the ordered identifiers with an independent XPath 1.0 evaluation. The [relative step tests](../tests/G4.Xpath.Sap.UnitTests/XPathResolverTests.cs) cover paths from an element. The suite does not start SAP GUI.
+
+## Swing coverage
+
+The [Swing tests](../tests/G4.Xpath.Swing.UnitTests/XPathLocatorTests.cs) use a control tree in memory. They compare 39 locators with an independent XPath 1.0 evaluation. The suite does not start a Java application.
 
 ## Run the tests
 

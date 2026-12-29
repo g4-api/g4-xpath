@@ -1,8 +1,6 @@
 using System.Text;
 
-using G4.Xpath.Core.Planning;
-
-namespace G4.Xpath.Sap.Planning;
+namespace G4.Xpath.Core.Planning;
 
 /// <summary>
 /// Answers questions about the text of an expression without evaluating it.
@@ -143,13 +141,17 @@ internal sealed class QuerySource
     /// <summary>
     /// Converts a simple path to steps that can run on the live tree.
     /// </summary>
+    /// <param name="attributes">The attributes that the live tree can read.</param>
     /// <param name="isAbsolute">True when the path starts above the root of the tree.</param>
     /// <returns>The steps, or null when the expression is not a simple path.</returns>
     /// <remarks>
     /// A simple path has child and descendant steps. Each step has a name or <c>*</c>, and any number of
     /// <c>[n]</c> and <c>[@attribute='value']</c> conditions.
     /// </remarks>
-    internal IReadOnlyList<PathStep>? ConvertToSteps(out bool isAbsolute)
+    internal IReadOnlyList<PathStep>? ConvertToSteps(
+        IReadOnlySet<string> attributes,
+        out bool isAbsolute
+    )
     {
         // A leading "." names the starting point, which a relative path has anyway.
         isAbsolute = GetValue(0) is "/" or "//";
@@ -189,7 +191,7 @@ internal sealed class QuerySource
             var predicates = new List<PathStep.Predicate>();
             while (GetValue(index) == "[")
             {
-                var predicate = ReadPredicate(ref index);
+                var predicate = ReadPredicate(attributes, ref index);
 
                 // One general condition needs the XPath engine for the whole path.
                 if (predicate == null)
@@ -212,8 +214,8 @@ internal sealed class QuerySource
     /// <summary>
     /// Lists the attributes that the expression can read.
     /// </summary>
-    /// <returns>The attribute names, or all names when the text does not name them.</returns>
-    internal IReadOnlySet<string> GetAttributes()
+    /// <returns>The attribute names, or null when the expression can read every attribute.</returns>
+    internal IReadOnlySet<string>? GetAttributes()
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
 
@@ -225,7 +227,7 @@ internal sealed class QuerySource
             var isFunction = GetValue(index + 1) is "(" or "#";
             if (AttributeFunctions.Contains(value) && isFunction)
             {
-                return SapAttributes.Names;
+                return null;
             }
 
             // Skip tokens that do not start an attribute step.
@@ -242,7 +244,7 @@ internal sealed class QuerySource
             var name = GetValue(nameIndex);
             if (name == null || !TestName(name) || GetValue(nameIndex + 1) is "(" or ":")
             {
-                return SapAttributes.Names;
+                return null;
             }
 
             names.Add(name);
@@ -433,7 +435,7 @@ internal sealed class QuerySource
     }
 
     // Reads one simple condition and moves behind it. Returns null when the condition is general.
-    private PathStep.Predicate? ReadPredicate(ref int index)
+    private PathStep.Predicate? ReadPredicate(IReadOnlySet<string> attributes, ref int index)
     {
         // A position must be a whole number from 1. XPath treats other numbers in its own way.
         var value = GetValue(index + 1);
@@ -450,7 +452,7 @@ internal sealed class QuerySource
         var literal = GetValue(index + 4);
         var isEquality = value == "@"
             && name != null
-            && SapAttributes.Names.Contains(name)
+            && attributes.Contains(name)
             && GetValue(index + 3) == "="
             && literal?[0] is '\'' or '"'
             && GetValue(index + 5) == "]";
