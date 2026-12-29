@@ -33,10 +33,10 @@ Return to [Module 1](01-build-and-launch.md).
 4. Pass an expression after `--xpath`. To enter interactive mode, omit the whole option. The console reports a missing value when an option has no argument.
 
 ```powershell
-$cli = '.\src\G4.Uia.Xpath.Console\bin\Release\net10.0-windows\G4.Uia.Xpath.Console.exe'
-$target = 'G4.Uia.Xpath.TestApplication'
+$cli = '.\src\G4.Xpath.Uia.Console\bin\Release\net10.0-windows\G4.Xpath.Uia.Console.exe'
+$target = 'G4.Xpath.Uia.TestApplication'
 $query = @('--process', $target, '--evaluate', '--xpath')
-$tests = 'tests/G4.Uia.Xpath.IntegrationTests'
+$tests = 'tests/G4.Xpath.Uia.IntegrationTests'
 Test-Path $cli
 ```
 
@@ -49,7 +49,7 @@ Test-Path $cli
 **Fix:**
 
 1. Wait for any live tests or benchmarks to finish.
-2. Run `Get-Process G4.Uia.Xpath.TestApplication -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle`.
+2. Run `Get-Process G4.Xpath.Uia.TestApplication -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle`.
 3. If no instance exists, start the fixture in [Module 1](01-build-and-launch.md). If several exist, close only the extra test windows you launched.
 4. If you reopened PowerShell, identify your own window by its process ID. Use `$fixture = Get-Process -Id 1234` with that ID in place of `1234` before using the cleanup command.
 

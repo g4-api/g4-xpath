@@ -1,11 +1,11 @@
 # Search SAP GUI with XPath
 
-`G4.Sap.Xpath` finds SAP GUI for Windows objects with XPath 3.1. It reads SAP GUI through `ISapElement`, a small interface that your program implements. The package targets `net10.0`.
+`G4.Xpath.Sap` finds SAP GUI for Windows objects with XPath 3.1. It reads SAP GUI through `ISapElement`, a small interface that your program implements. The package targets `net10.0`.
 
 ## Install
 
 ```powershell
-dotnet add package G4.Sap.Xpath
+dotnet add package G4.Xpath.Sap
 ```
 
 ## Connect your objects
@@ -18,7 +18,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.InteropServices;
 
-using G4.Sap.Xpath;
+using G4.Xpath.Sap;
 
 using Microsoft.CSharp.RuntimeBinder;
 
