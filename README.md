@@ -111,7 +111,7 @@ UIA does not expose the creating client on a native element. For a window obtain
 | Planning and resource limits | [Architecture](docs/architecture.md) |
 | Expressions and results | [XPath reference](docs/xpath-reference.md) |
 | Pattern properties such as `@Legacy.Name` | [Property aliases](docs/property-aliases.md) |
-| SAP GUI adapter, attributes and scope | [SAP guide](docs/sap-guide.md) |
+| SAP GUI connection, attributes and scope | [SAP guide](docs/sap-guide.md) |
 | Java Swing adapter and scope | [Swing guide](docs/swing-guide.md) |
 | Tree views and aliases | [Compatibility](docs/compatibility.md) |
 | Integration, upgrades and licenses | [Migration](docs/migration.md) |

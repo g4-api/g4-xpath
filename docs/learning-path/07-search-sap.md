@@ -14,7 +14,16 @@ In this module, you will:
 
 ## Step 1: Create the practice program
 
-`G4.Xpath.Sap` reads SAP GUI through `ISapElement`, a small interface. The repository’s tests implement it with a tree in memory. You’ll search that tree, so nothing here needs SAP GUI.
+With SAP GUI open, a program needs only a few lines. It attaches to the session and receives native SAP objects:
+
+```csharp
+using var sap = SapGui.Attach();
+
+dynamic save = sap.FindElement("//GuiButton[@text='Save']");
+save.Press();
+```
+
+This module doesn’t need SAP GUI. `G4.Xpath.Sap` can also search any tree that implements its small `ISapElement` interface. The repository’s tests have such a tree in memory, and you’ll practice on it.
 
 Run these commands from the solution root. They create a new temporary folder and leave the solution unchanged.
 
@@ -115,7 +124,7 @@ The second argument selects the element where the search starts. In your own pro
 
 ## Connect a real session
 
-Your program implements `ISapElement` over SAP GUI Scripting objects. The [SAP guide](../sap-guide.md) has a complete example and explains which thread each stage needs. To use the same XPath from a WebDriver client, see the [SAP driver server](https://github.com/g4-api/sap-driver-server) and its [locator guide](https://github.com/g4-api/sap-driver-server/blob/main/docs/locators.md).
+Replace the practice tree with `SapGui.Attach()`, or with `SapGui.FromObject(session)` when your program already has a session. The same expressions work. The [SAP guide](../sap-guide.md) explains how to choose a session and what each connection error means. To use the same XPath from a WebDriver client, see the [SAP driver server](https://github.com/g4-api/sap-driver-server) and its [locator guide](https://github.com/g4-api/sap-driver-server/blob/main/docs/locators.md).
 
 🎉 You’ve searched Windows controls and SAP GUI objects with the same language.
 
