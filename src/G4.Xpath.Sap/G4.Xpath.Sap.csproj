@@ -4,6 +4,7 @@
 		<AssemblyName>G4.Xpath.Sap</AssemblyName>
 		<AssemblyVersion>10.0.0.0</AssemblyVersion>
 		<FileVersion>10.0.0.0</FileVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 
 		<!-- Package -->
@@ -11,7 +12,7 @@
 		<PackageId>G4.Xpath.Sap</PackageId>
 		<Title>G4.Xpath.Sap</Title>
 		<Authors>G4™ API Community</Authors>
-		<Description>XPath 3.1 for SAP GUI for Windows. Finds SAP GUI Scripting objects through a small interface that the host implements.</Description>
+		<Description>XPath 3.1 for SAP GUI for Windows. Connects to SAP GUI and returns native SAP GUI Scripting objects, without a driver.</Description>
 		<PackageTags>SAP;SAPGUI;Scripting;XPath;XPath31;Automation;Testing;RPA;G4</PackageTags>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
