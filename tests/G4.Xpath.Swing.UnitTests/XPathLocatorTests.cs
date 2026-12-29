@@ -177,7 +177,7 @@ public sealed class XPathLocatorTests
     [TestMethod(DisplayName = "Verify that a parent step together with an absolute path is refused.")]
     public void GetLocatorMixedPathsTest()
     {
-        // The two paths would start at different documents.
+        // The two paths start at different documents.
         var exception = Assert.ThrowsExactly<InvalidSelectorException>(
             () => Resolver.GetLocator("../JTable | //JButton", XPathScopes.Element)
         );

@@ -87,8 +87,9 @@ public sealed class XPathResolver
         // An absolute path stays inside the element, so it cannot share an expression with a step that leaves it.
         var isElement = scope == XPathScopes.Element;
         var isAbsolute = source.TestAbsolutePath();
+        var isLeaving = isElement && isAbsolute && source.TestLeavingStep();
 
-        if (isElement && isAbsolute && source.TestLeavingStep())
+        if (isLeaving)
         {
             const string Message = "The expression combines a path from the parent or a sibling of the element with " +
                 "an absolute path, which starts at the element. Start every path with '.'.";

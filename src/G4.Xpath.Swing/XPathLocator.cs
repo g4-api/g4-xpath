@@ -107,7 +107,7 @@ public sealed class XPathLocator
         ArgumentNullException.ThrowIfNull(argument: element);
         ArgumentNullException.ThrowIfNull(argument: windows);
 
-        // An application search from an element would ignore the element without a message.
+        // An application search from an element ignores the element without a message.
         if (!IsElement)
         {
             throw new InvalidOperationException("The locator searches the whole application. Pass only the windows.");
